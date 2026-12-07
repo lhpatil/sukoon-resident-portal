@@ -1,0 +1,3946 @@
+﻿```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>SUKOON – Resident &amp; Property Management Portal</title>
+  <style>
+    :root {
+      --forest: #1b4332;
+      --forest-dark: #122d21;
+      --forest-light: #2d6a4f;
+      --sage: #52796f;
+      --sage-soft: #e6efe9;
+      --sage-mid: #cfe0d6;
+      --ivory: #faf8f4;
+      --ivory-warm: #f3efe6;
+      --card: #ffffff;
+      --gold: #b8860b;
+      --gold-soft: #f9f1dc;
+      --gold-border: #e5cf94;
+      --text: #1f2a24;
+      --muted: #5c6b63;
+      --border: #dce4de;
+      --danger: #b42318;
+      --danger-soft: #fef3f2;
+      --warning: #b54708;
+      --warning-soft: #fffaeb;
+      --info: #175cd3;
+      --info-soft: #eff8ff;
+      --success: #067647;
+      --success-soft: #ecfdf3;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 4px 18px rgba(27, 67, 50, 0.06);
+      --shadow-lg: 0 12px 32px rgba(18, 45, 33, 0.14);
+      --sidebar-w: 268px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--ivory);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0 0 0.5rem 0;
+      color: var(--forest-dark);
+      line-height: 1.25;
+    }
+
+    .brand-serif {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0.06em;
+    }
+
+    a { color: var(--forest); }
+
+    /* Layout */
+    #appShell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: linear-gradient(180deg, var(--forest) 0%, var(--forest-dark) 100%);
+      color: #f4f7f5;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 40;
+      transition: transform 0.25s ease;
+      overflow-y: auto;
+    }
+
+    .sidebar-brand {
+      padding: 1.35rem 1.25rem 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .sidebar-brand h1 {
+      color: #fff;
+      font-size: 1.55rem;
+      margin: 0;
+    }
+
+    .sidebar-brand .tagline {
+      font-size: 0.8rem;
+      color: #d6c596;
+      margin-top: 2px;
+      letter-spacing: 0.03em;
+    }
+
+    .role-box {
+      padding: 0.9rem 1.15rem;
+      background: rgba(255,255,255,0.07);
+      margin: 0.85rem 1rem 0.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .role-box label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #cfe0d6;
+      margin-bottom: 0.35rem;
+    }
+
+    .role-box select {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(18, 45, 33, 0.85);
+      color: #fff;
+      font-size: 0.88rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0.4rem 0;
+      padding: 0 0.75rem;
+      flex: 1;
+    }
+
+    .nav-item {
+      margin-bottom: 0.22rem;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.7rem 0.9rem;
+      border: none;
+      background: transparent;
+      color: #e4ece7;
+      font-size: 0.93rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+
+    .nav-btn.active {
+      background: var(--gold);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 0.1rem 0.48rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      padding: 0.85rem 1.15rem 1.2rem;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.76rem;
+      color: #c5d4cb;
+    }
+
+    /* Main Content */
+    .main-wrap {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 0.8rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--sage-soft);
+      border: 1px solid var(--border);
+      color: var(--forest);
+      border-radius: 8px;
+      padding: 0.45rem 0.7rem;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .page-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--forest-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--ivory-warm);
+      color: var(--forest);
+      cursor: pointer;
+    }
+
+    .content-area {
+      padding: 1.3rem 1.5rem 5rem;
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Banners */
+    .alert-banner {
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.8rem;
+      font-size: 0.88rem;
+      border: 1px solid transparent;
+    }
+    .alert-local {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: #5c4305;
+    }
+    .alert-danger {
+      background: var(--danger-soft);
+      border-color: #fecdca;
+      color: var(--danger);
+    }
+    .alert-warning {
+      background: var(--warning-soft);
+      border-color: #fedf89;
+      color: var(--warning);
+    }
+    .alert-info {
+      background: var(--info-soft);
+      border-color: #b2ddff;
+      color: var(--info);
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.15rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--ivory-warm);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--forest);
+    }
+
+    .stat-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Flat Cards */
+    .flat-card {
+      border-radius: var(--radius);
+      padding: 1rem;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+    }
+    .flat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+    .flat-card.occupied {
+      border-color: var(--forest-light);
+      background: linear-gradient(180deg, #ffffff 0%, #f4faf6 100%);
+    }
+    .flat-card.vacant {
+      border-color: var(--gold-border);
+      background: linear-gradient(180deg, #ffffff 0%, #fdfaf1 100%);
+    }
+
+    .flat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    .flat-num {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+    }
+    .flat-type {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+      background: var(--sage-soft);
+      color: var(--forest);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.2rem 0.58rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-success { background: var(--success-soft); color: var(--success); border: 1px solid #abefc6; }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); border: 1px solid #fedf89; }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecdca; }
+    .badge-info { background: var(--info-soft); color: var(--info); border: 1px solid #b2ddff; }
+    .badge-neutral { background: var(--ivory-warm); color: var(--muted); border: 1px solid var(--border); }
+    .badge-gold { background: var(--gold-soft); color: #7a5804; border: 1px solid var(--gold-border); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.05rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      min-height: 40px;
+    }
+    .btn-sm {
+      padding: 0.36rem 0.72rem;
+      font-size: 0.8rem;
+      min-height: 32px;
+    }
+    .btn-primary { background: var(--forest); color: #fff; }
+    .btn-primary:hover { background: var(--forest-light); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: #9a7008; }
+    .btn-outline {
+      background: #fff;
+      border-color: var(--border);
+      color: var(--forest);
+    }
+    .btn-outline:hover { background: var(--sage-soft); border-color: var(--sage); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #911c13; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+      margin-bottom: 0.75rem;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+    label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--forest-dark);
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="datetime-local"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.12);
+    }
+    textarea { min-height: 84px; resize: vertical; }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+    th, td {
+      padding: 0.68rem 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid var(--ivory-warm);
+      vertical-align: top;
+    }
+    th {
+      background: var(--sage-soft);
+      color: var(--forest-dark);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Facilities */
+    .facility-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.8rem 0.9rem;
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .facility-icon {
+      font-size: 1.25rem;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Slot Grid */
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.65rem;
+    }
+    .slot-card {
+      padding: 0.75rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .slot-card.available:hover { border-color: var(--forest); background: var(--sage-soft); }
+    .slot-card.selected { border-color: var(--forest); background: var(--forest); color: #fff; }
+    .slot-card.selected .slot-sub { color: #d6efe1; }
+    .slot-card.taken { background: var(--ivory-warm); color: var(--muted); cursor: not-allowed; opacity: 0.75; }
+    .slot-time { font-weight: 700; font-size: 0.9rem; }
+    .slot-sub { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* Media Preview */
+    .media-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.5rem;
+    }
+    .media-thumb {
+      width: 112px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--ivory);
+      position: relative;
+    }
+    .media-thumb img, .media-thumb video {
+      width: 100%;
+      height: 82px;
+      object-fit: cover;
+      display: block;
+    }
+    .media-thumb .media-cap {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.35rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .media-remove {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      background: rgba(0,0,0,0.68);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 12px;
+      cursor: pointer;
+      line-height: 20px;
+      padding: 0;
+    }
+
+    /* Signature Pad */
+    .sig-wrap {
+      border: 1.5px dashed var(--sage);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      padding: 0.4rem;
+    }
+    .sig-canvas {
+      width: 100%;
+      height: 115px;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+      background: #fcfcfb;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 45, 33, 0.55);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 780px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--ivory);
+    }
+    .modal-body {
+      padding: 1.2rem 1.25rem;
+      overflow-y: auto;
+    }
+    .modal-foot {
+      padding: 0.85rem 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      background: var(--ivory);
+    }
+
+    /* Toast */
+    #toastContainer {
+      position: fixed;
+      bottom: 1.2rem;
+      right: 1.2rem;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: 340px;
+    }
+    .toast {
+      background: var(--forest-dark);
+      color: #fff;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--gold);
+    }
+    .toast.error { border-left-color: #f97066; }
+
+    /* Mobile Bottom Quick Bar */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      z-index: 35;
+      justify-content: space-around;
+      padding: 0.35rem 0.25rem;
+    }
+    .mobile-bottom-nav button {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.68rem;
+      color: var(--muted);
+      padding: 0.25rem 0.4rem;
+      cursor: pointer;
+      gap: 0.15rem;
+    }
+    .mobile-bottom-nav button.active {
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 38;
+    }
+
+    .helper-text {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      background: var(--ivory);
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border);
+    }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 1rem 0;
+    }
+
+    /* Print Area */
+    #printArea { display: none; }
+
+    @media (max-width: 920px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-overlay.open {
+        display: block;
+      }
+      .main-wrap {
+        margin-left: 0;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .mobile-bottom-nav {
+        display: flex;
+      }
+      .content-area {
+        padding: 1rem 0.9rem 5.5rem;
+      }
+    }
+
+    @media print {
+      body { background: #fff; font-size: 12pt; color: #000; }
+      #appShell, #modalContainer, #toastContainer { display: none !important; }
+      #printArea {
+        display: block !important;
+        padding: 0.4cm;
+      }
+      .print-header {
+        border-bottom: 2px solid #1b4332;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 14px;
+        font-size: 10pt;
+      }
+      .print-table th, .print-table td {
+        border: 1px solid #bbb;
+        padding: 6px 8px;
+        text-align: left;
+      }
+      .print-table th { background: #eef3ef !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .print-photos {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .print-photo-item {
+        width: 180px;
+        border: 1px solid #ccc;
+        padding: 4px;
+        break-inside: avoid;
+      }
+      .print-photo-item img {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+      }
+      .print-sig {
+        max-height: 75px;
+        border: 1px solid #ddd;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="appShell">
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar(false)"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <h1 class="brand-serif">SUKOON</h1>
+        <div class="tagline">A Calm Place to Live</div>
+        <div style="font-size:0.74rem;color:#c9d8cf;margin-top:4px;" id="sidebarLocation">Indore, Madhya Pradesh, India</div>
+      </div>
+
+      <div class="role-box">
+        <label for="roleSelect">Local View Switcher</label>
+        <select id="roleSelect" onchange="handleRoleSwitch(this.value)">
+          <option value="admin">Administrator</option>
+          <option value="tenant">Tenant Portal</option>
+        </select>
+        <div id="tenantFlatPickerWrap" style="display:none;">
+          <label for="tenantFlatSelect">Select Your Flat</label>
+          <select id="tenantFlatSelect" onchange="handleTenantFlatChange(this.value)">
+            <option value="S-01">S-01 (1 BHK)</option>
+            <option value="S-02">S-02 (1 RK)</option>
+            <option value="S-03">S-03 (1 RK)</option>
+            <option value="S-04">S-04 (1 BHK)</option>
+            <option value="S-05">S-05 (1 RK)</option>
+            <option value="S-06">S-06 (1 BHK)</option>
+          </select>
+        </div>
+      </div>
+
+      <ul class="nav-list" id="navList"></ul>
+
+      <div class="sidebar-footer">
+        <div style="font-weight:600;color:#fff;margin-bottom:2px;">Local Device Mode (Offline)</div>
+        <div>Data stays on this browser only. Export JSON backups regularly.</div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" onclick="toggleSidebar(true)" aria-label="Open menu">☰</button>
+          <div>
+            <div class="page-title" id="topPageTitle">Dashboard</div>
+            <div class="helper-text" id="topRoleSubtitle">Administrator View</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="status-pill" onclick="openWaterInfoModal()" id="topWaterPill">💧 Water: Normal</button>
+          <button class="status-pill" onclick="openLocalModeModal()">💾 Local-Only Mode</button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <div id="localModeBanner" class="alert-banner alert-local">
+          <div>
+            <strong>Local Device Mode (No Server Sync):</strong> Records, photos, and videos work offline and are stored only in this browser on this device. They <strong>do not automatically sync</strong> between tenant phones and the administrator's device. Use <em>Settings &rarr; Export Full Backup</em> to transfer or save records.
+          </div>
+          <button class="btn btn-sm btn-outline" onclick="dismissLocalBanner()">Hide</button>
+        </div>
+
+        <div id="criticalWaterBanner" class="alert-banner alert-danger" style="display:none;">
+          <div>
+            <strong>Water Availability Alert:</strong> Water status is currently <strong>CRITICAL</strong>. New washing machine bookings are disabled until water supply normalizes.
+          </div>
+        </div>
+
+        <div id="customNoticeBanner" class="alert-banner alert-info" style="display:none;"></div>
+
+        <!-- 1. DASHBOARD -->
+        <section id="view-dashboard" class="view-section active"></section>
+
+        <!-- 2. PROPERTY & FACILITIES -->
+        <section id="view-property" class="view-section"></section>
+
+        <!-- 3. FLATS & TENANTS -->
+        <section id="view-tenants" class="view-section"></section>
+
+        <!-- 4. NOTICES -->
+        <section id="view-notices" class="view-section"></section>
+
+        <!-- 5. WASHING MACHINE -->
+        <section id="view-washing" class="view-section"></section>
+
+        <!-- 6. COMPLAINTS -->
+        <section id="view-complaints" class="view-section"></section>
+
+        <!-- 7. MESSAGES & UPDATES -->
+        <section id="view-messages" class="view-section"></section>
+
+        <!-- 8. HANDOVER & INSPECTION -->
+        <section id="view-inspections" class="view-section"></section>
+
+        <!-- 9. ELECTRICITY METER -->
+        <section id="view-electricity" class="view-section"></section>
+
+        <!-- 10. SETTINGS & BACKUP -->
+        <section id="view-settings" class="view-section"></section>
+      </main>
+    </div>
+
+    <nav class="mobile-bottom-nav" id="mobileBottomNav">
+      <button onclick="navigate('dashboard')" data-nav="dashboard"><span>🏠</span><span>Home</span></button>
+      <button onclick="navigate('notices')" data-nav="notices"><span>📢</span><span>Notices</span></button>
+      <button onclick="navigate('washing')" data-nav="washing"><span>🧺</span><span>Wash</span></button>
+      <button onclick="navigate('complaints')" data-nav="complaints"><span>🛠️</span><span>Issues</span></button>
+      <button onclick="navigate('messages')" data-nav="messages"><span>💬</span><span>Chat</span></button>
+    </nav>
+  </div>
+
+  <!-- Modal -->
+  <div id="modalContainer" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle" style="margin:0;">Details</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot">
+        <button class="btn btn-outline" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastContainer"></div>
+
+  <!-- Printable Report Area -->
+  <div id="printArea"></div>
+
+  <script>
+    /* ============================================================
+       1. CONSTANTS & DEFAULT DATA (Zero dummy tenant personal info)
+       ============================================================ */
+    const STORAGE_KEY = "SUKOON_PORTAL_DATA_V1";
+
+    const DEFAULT_FLATS = [
+      { flatNumber: "S-01", config: "1 BHK" },
+      { flatNumber: "S-02", config: "1 RK" },
+      { flatNumber: "S-03", config: "1 RK" },
+      { flatNumber: "S-04", config: "1 BHK" },
+      { flatNumber: "S-05", config: "1 RK" },
+      { flatNumber: "S-06", config: "1 BHK" }
+    ];
+
+    const DEFAULT_FACILITIES = [
+      { id: "f1", icon: "🏡", name: "Newly constructed residential property", available: true },
+      { id: "f2", icon: "🪟", name: "Spacious rooms", available: true },
+      { id: "f3", icon: "☀️", name: "Good natural sunlight and ventilation", available: true },
+      { id: "f4", icon: "🌿", name: "Quiet road-end location", available: true },
+      { id: "f5", icon: "💧", name: "24-hour water availability subject to supply", available: true },
+      { id: "f6", icon: "🚰", name: "Shared RO drinking water facility", available: true },
+      { id: "f7", icon: "🧺", name: "Common washing machine", available: true },
+      { id: "f8", icon: "📚", name: "Common reading/study area", available: true },
+      { id: "f9", icon: "📹", name: "CCTV/security cameras", available: true },
+      { id: "f10", icon: "🏍️", name: "Bike parking", available: true },
+      { id: "f11", icon: "🔋", name: "E-bike charging facility", available: true },
+      { id: "f12", icon: "📶", name: "Internet facility", available: true },
+      { id: "f13", icon: "🧹", name: "Cleaning services", available: true },
+      { id: "f14", icon: "🍱", name: "Optional lunch/dinner/tiffin arrangement", available: true },
+      { id: "f15", icon: "🚇", name: "Nearby Heera Nagar and Sukhliya Metro stations, approx. 2 minutes away", available: true }
+    ];
+
+    const DEFAULT_WM_SLOTS = [
+      "7 AM – 9 AM",
+      "9 AM – 11 AM",
+      "11 AM – 1 PM",
+      "1 PM – 3 PM",
+      "3 PM – 5 PM",
+      "5 PM – 7 PM",
+      "7 PM – 9 PM"
+    ];
+
+    const COMPLAINT_CATEGORIES = [
+      "Water supply",
+      "RO drinking water",
+      "Plumbing",
+      "Bathroom/taps",
+      "Electricity",
+      "Fans/lights/switches",
+      "Washing machine",
+      "Cleaning",
+      "Internet",
+      "Security",
+      "Other"
+    ];
+
+    const INSPECTION_CHECKLIST_ITEMS = [
+      "Walls and paint",
+      "Main door and locks",
+      "Windows and window locks",
+      "Lights and switches",
+      "Ceiling fans",
+      "Electrical sockets",
+      "Bathroom fittings",
+      "Taps and water supply",
+      "Washbasin and sink",
+      "Drainage",
+      "RO water purifier",
+      "Bed",
+      "Table",
+      "Furniture",
+      "Other provided items"
+    ];
+
+    function getDefaultState() {
+      return {
+        settings: {
+          propertyName: "SUKOON",
+          tagline: "A Calm Place to Live",
+          address: "Indore, Madhya Pradesh, India",
+          adminName: "",
+          adminEmail: "transcloud@hotmail.com",
+          adminPhone: "",
+          wmCharge: 25,
+          wmSlots: [...DEFAULT_WM_SLOTS],
+          wmEnabled: true,
+          wmDisabledReason: "",
+          waterStatus: "Normal",
+          electricityRate: 10,
+          facilities: JSON.parse(JSON.stringify(DEFAULT_FACILITIES)),
+          noticeBanner: "",
+          adminPinHash: "" // Optional user-set local PIN (never hardcoded)
+        },
+        flats: JSON.parse(JSON.stringify(DEFAULT_FLATS)),
+        tenants: [],
+        notices: [],
+        bookings: [],
+        complaints: [],
+        messages: [],
+        inspections: [],
+        meterReadings: []
+      };
+    }
+
+    let state = getDefaultState();
+    let appSession = {
+      role: "admin",
+      tenantFlat: "S-01",
+      currentView: "dashboard",
+      adminUnlocked: false,
+      localBannerDismissed: false
+    };
+
+    let tempBuffers = {
+      noticeMedia: [],
+      complaintMedia: [],
+      messageMedia: [],
+      meterPhoto: [],
+      inspMeterPhoto: [],
+      inspExtraMedia: [],
+      inspItemPhotos: {}
+    };
+
+    /* ============================================================
+       2. INDEXEDDB MEDIA STORE (Offline Photos & Videos)
+       ============================================================ */
+    const MediaDB = {
+      db: null,
+      memFallback: {},
+      init() {
+        return new Promise((resolve) => {
+          if (!window.indexedDB) { resolve(); return; }
+          try {
+            const req = indexedDB.open("SukoonMediaDB", 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains("media")) {
+                db.createObjectStore("media", { keyPath: "id" });
+              }
+            };
+            req.onsuccess = (e) => { this.db = e.target.result; resolve(); };
+            req.onerror = () => { resolve(); };
+          } catch (err) {
+            resolve();
+          }
+        });
+      },
+      save(fileObj) {
+        return new Promise((resolve) => {
+          if (!this.db) {
+            this.memFallback[fileObj.id] = fileObj;
+            resolve(fileObj.id);
+            return;
+          }
+          try {
+            const tx = this.db.transaction("media", "readwrite");
+            tx.objectStore("media").put(fileObj);
+            tx.oncomplete = () => resolve(fileObj.id);
+            tx.onerror = () => {
+              this.memFallback[fileObj.id] = fileObj;
+              resolve(fileObj.id);
+            };
+          } catch (err) {
+            this.memFallback[fileObj.id] = fileObj;
+            resolve(fileObj.id);
+          }
+        });
+      },
+      get(id) {
+        return new Promise((resolve) => {
+          if (!id) { resolve(null); return; }
+          if (!this.db) { resolve(this.memFallback[id] || null); return; }
+          try {
+            const tx = this.db.transaction("media", "readonly");
+            const req = tx.objectStore("media").get(id);
+            req.onsuccess = () => resolve(req.result || this.memFallback[id] || null);
+            req.onerror = () => resolve(this.memFallback[id] || null);
+          } catch (err) {
+            resolve(this.memFallback[id] || null);
+          }
+        });
+      },
+      getAll() {
+        return new Promise((resolve) => {
+          if (!this.db) { resolve(Object.values(this.memFallback)); return; }
+          try {
+            const tx = this.db.transaction("media", "readonly");
+            const req = tx.objectStore("media").getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => resolve(Object.values(this.memFallback));
+          } catch (err) {
+            resolve(Object.values(this.memFallback));
+          }
+        });
+      },
+      clearAll() {
+        return new Promise((resolve) => {
+          this.memFallback = {};
+          if (!this.db) { resolve(); return; }
+          try {
+            const tx = this.db.transaction("media", "readwrite");
+            tx.objectStore("media").clear();
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (err) {
+            resolve();
+          }
+        });
+      }
+    };
+
+    /* ============================================================
+       3. UTILITIES (Dates, INR, Escaping, Hashing, Media Upload)
+       ============================================================ */
+    function uid(prefix = "id") {
+      return prefix + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+    }
+
+    function esc(val) {
+      if (val === null || val === undefined) return "";
+      return String(val)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function todayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function nowDateTimeLocal() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      return `${y}-${m}-${day}T${hh}:${mm}`;
+    }
+
+    function formatDateIN(iso) {
+      if (!iso) return "—";
+      const part = String(iso).split("T")[0];
+      const bits = part.split("-");
+      if (bits.length === 3 && bits[0].length === 4) {
+        return `${bits[2]}-${bits[1]}-${bits[0]}`;
+      }
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return esc(iso);
+      return `${String(d.getDate()).padStart(2,"0")}-${String(d.getMonth()+1).padStart(2,"0")}-${d.getFullYear()}`;
+    }
+
+    function formatDateTimeIN(iso) {
+      if (!iso) return "—";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return formatDateIN(iso);
+      const dateStr = `${String(d.getDate()).padStart(2,"0")}-${String(d.getMonth()+1).padStart(2,"0")}-${d.getFullYear()}`;
+      const timeStr = d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
+      return `${dateStr}, ${timeStr}`;
+    }
+
+    function formatINR(num) {
+      const n = Number(num);
+      if (isNaN(n)) return "₹0";
+      return "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+    }
+
+    function simplePinHash(str) {
+      let h1 = 0xdeadbeef ^ str.length;
+      let h2 = 0x41c6ce57 ^ str.length;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+    }
+
+    function showToast(msg, isError = false) {
+      const box = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = "toast" + (isError ? " error" : "");
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3800);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const def = getDefaultState();
+          state = {
+            ...def,
+            ...parsed,
+            settings: { ...def.settings, ...(parsed.settings || {}) }
+          };
+          if (!state.flats || state.flats.length !== 6) {
+            state.flats = JSON.parse(JSON.stringify(DEFAULT_FLATS));
+          }
+          if (!Array.isArray(state.settings.facilities) || !state.settings.facilities.length) {
+            state.settings.facilities = JSON.parse(JSON.stringify(DEFAULT_FACILITIES));
+          }
+          if (!Array.isArray(state.settings.wmSlots) || !state.settings.wmSlots.length) {
+            state.settings.wmSlots = [...DEFAULT_WM_SLOTS];
+          }
+        }
+      } catch (e) {
+        console.error("Failed to load localStorage", e);
+        state = getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast("Browser storage full! Please export a backup and remove old records.", true);
+      }
+    }
+
+    function readFilesToMediaDB(fileList, bufferKey, previewContainerId, single = false) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      if (single) tempBuffers[bufferKey] = [];
+      let processed = 0;
+      files.forEach((file) => {
+        if (file.size > 25 * 1024 * 1024) {
+          showToast(`"${file.name}" exceeds 25 MB. Large videos may slow down browser storage.`, true);
+        }
+        const reader = new FileReader();
+        reader.onload = async (ev) => {
+          const id = uid("med");
+          await MediaDB.save({
+            id,
+            name: file.name,
+            type: file.type || "application/octet-stream",
+            size: file.size,
+            dataUrl: ev.target.result,
+            createdAt: new Date().toISOString()
+          });
+          tempBuffers[bufferKey].push(id);
+          processed++;
+          if (processed === files.length && previewContainerId) {
+            renderMediaPreview(tempBuffers[bufferKey], previewContainerId, bufferKey);
+          }
+        };
+        reader.onerror = () => {
+          processed++;
+          showToast(`Could not read "${file.name}".`, true);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function renderMediaPreview(mediaIds, containerId, removableBufferKey = null) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      if (!mediaIds || !mediaIds.length) {
+        el.innerHTML = "";
+        return;
+      }
+      const items = await Promise.all(mediaIds.map((id) => MediaDB.get(id)));
+      el.innerHTML = items.filter(Boolean).map((item) => {
+        const isImg = item.type.startsWith("image/");
+        const isVid = item.type.startsWith("video/");
+        let mediaTag = `<div style="padding:18px 6px;text-align:center;font-size:0.75rem;cursor:pointer;" onclick="openMediaLightbox('${item.id}')">📎 File</div>`;
+        if (isImg) mediaTag = `<img src="${item.dataUrl}" alt="${esc(item.name)}" onclick="openMediaLightbox('${item.id}')" style="cursor:pointer;" />`;
+        else if (isVid) mediaTag = `<video src="${item.dataUrl}" controls playsinline></video>`;
+        const removeBtn = removableBufferKey
+          ? `<button type="button" class="media-remove" onclick="removeBufferMedia('${removableBufferKey}','${item.id}','${containerId}')" title="Remove">×</button>`
+          : "";
+        return `
+          <div class="media-thumb">
+            ${removeBtn}
+            ${mediaTag}
+            <div class="media-cap" title="${esc(item.name)}">${esc(item.name)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function removeBufferMedia(bufferKey, mediaId, containerId) {
+      if (Array.isArray(tempBuffers[bufferKey])) {
+        tempBuffers[bufferKey] = tempBuffers[bufferKey].filter((id) => id !== mediaId);
+        renderMediaPreview(tempBuffers[bufferKey], containerId, bufferKey);
+      }
+    }
+
+    async function openMediaLightbox(mediaId) {
+      const item = await MediaDB.get(mediaId);
+      if (!item) {
+        showToast("Media item not found in this browser's local store.", true);
+        return;
+      }
+      let content = `<a href="${item.dataUrl}" download="${esc(item.name)}" class="btn btn-primary">Download ${esc(item.name)}</a>`;
+      if (item.type.startsWith("image/")) {
+        content = `<img src="${item.dataUrl}" style="max-width:100%;border-radius:8px;display:block;margin:0 auto;" />`;
+      } else if (item.type.startsWith("video/")) {
+        content = `<video src="${item.dataUrl}" controls autoplay playsinline style="max-width:100%;border-radius:8px;display:block;margin:0 auto;"></video>`;
+      }
+      openModal(item.name, content);
+    }
+
+    async function waitForPrintImages(container) {
+      const imgs = Array.from(container.querySelectorAll("img"));
+      await Promise.all(imgs.map((img) => {
+        if (img.complete) return Promise.resolve();
+        return new Promise((res) => {
+          img.onload = res;
+          img.onerror = res;
+        });
+      }));
+    }
+
+    /* ============================================================
+       4. ROLE & NAVIGATION ENGINE
+       ============================================================ */
+    const NAV_ITEMS = [
+      { id: "dashboard", icon: "🏠", label: "Dashboard", adminOnly: false },
+      { id: "property", icon: "🏢", label: "Property & Facilities", adminOnly: false },
+      { id: "tenants", icon: "🔑", label: "Flats & Tenants", adminOnly: false },
+      { id: "notices", icon: "📢", label: "Notices", adminOnly: false },
+      { id: "washing", icon: "🧺", label: "Washing Machine", adminOnly: false },
+      { id: "complaints", icon: "🛠️", label: "Complaints", adminOnly: false },
+      { id: "messages", icon: "💬", label: "Messages & Media", adminOnly: false },
+      { id: "inspections", icon: "📋", label: "Handover & Inspection", adminOnly: false },
+      { id: "electricity", icon: "⚡", label: "Electricity Meter", adminOnly: false },
+      { id: "settings", icon: "⚙️", label: "Settings & Backup", adminOnly: true }
+    ];
+
+    function getActiveTenants(flatNumber = null) {
+      return state.tenants.filter((t) => t.status === "Active" && (!flatNumber || t.flatNumber === flatNumber));
+    }
+
+    function isFlatOccupied(flatNumber) {
+      return getActiveTenants(flatNumber).length > 0;
+    }
+
+    function handleRoleSwitch(val) {
+      if (val === "admin" && state.settings.adminPinHash && !appSession.adminUnlocked) {
+        document.getElementById("roleSelect").value = "tenant";
+        promptAdminPin(() => {
+          appSession.adminUnlocked = true;
+          appSession.role = "admin";
+          document.getElementById("roleSelect").value = "admin";
+          document.getElementById("tenantFlatPickerWrap").style.display = "none";
+          renderAll();
+        });
+        return;
+      }
+      appSession.role = val;
+      if (val === "tenant") {
+        document.getElementById("tenantFlatPickerWrap").style.display = "block";
+        if (appSession.currentView === "settings") appSession.currentView = "dashboard";
+      } else {
+        document.getElementById("tenantFlatPickerWrap").style.display = "none";
+      }
+      renderAll();
+    }
+
+    function promptAdminPin(onSuccess) {
+      openModal(
+        "Enter Local Administrator PIN",
+        `<div class="form-group">
+          <label for="pinVerifyInput">Administrator PIN (Stored locally on this browser)</label>
+          <input type="password" id="pinVerifyInput" placeholder="Enter PIN" onkeydown="if(event.key==='Enter') verifyAdminPin()" />
+        </div>`,
+        `<button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+         <button class="btn btn-primary" onclick="verifyAdminPin()">Unlock</button>`
+      );
+      window._pendingPinSuccess = onSuccess;
+      setTimeout(() => {
+        const inp = document.getElementById("pinVerifyInput");
+        if (inp) inp.focus();
+      }, 60);
+    }
+
+    function verifyAdminPin() {
+      const val = document.getElementById("pinVerifyInput").value;
+      if (simplePinHash(val) === state.settings.adminPinHash) {
+        closeModal();
+        if (window._pendingPinSuccess) window._pendingPinSuccess();
+      } else {
+        showToast("Incorrect PIN.", true);
+      }
+    }
+
+    function lockAdminView() {
+      appSession.adminUnlocked = false;
+      appSession.role = "tenant";
+      if (appSession.currentView === "settings") appSession.currentView = "dashboard";
+      document.getElementById("roleSelect").value = "tenant";
+      document.getElementById("tenantFlatPickerWrap").style.display = "block";
+      renderAll();
+      showToast("Administrator view locked.");
+    }
+
+    function handleTenantFlatChange(flat) {
+      appSession.tenantFlat = flat;
+      renderAll();
+    }
+
+    function toggleSidebar(open) {
+      document.getElementById("sidebar").classList.toggle("open", open);
+      document.getElementById("sidebarOverlay").classList.toggle("open", open);
+    }
+
+    function navigate(viewId) {
+      if (appSession.role === "tenant" && viewId === "settings") viewId = "dashboard";
+      appSession.currentView = viewId;
+      toggleSidebar(false);
+      document.querySelectorAll(".view-section").forEach((s) => s.classList.remove("active"));
+      const target = document.getElementById("view-" + viewId);
+      if (target) target.classList.add("active");
+      renderNav();
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderNav() {
+      const pendingBookings = state.bookings.filter((b) => b.status === "Pending").length;
+      const openComplaints = state.complaints.filter((c) => {
+        const active = c.status !== "Resolved" && c.status !== "Closed";
+        return appSession.role === "admin" ? active : (active && c.flatNumber === appSession.tenantFlat);
+      }).length;
+      const unreadNotices = appSession.role === "tenant"
+        ? state.notices.filter((n) => (n.audience === "All" || n.audience === appSession.tenantFlat) && !(n.readByFlats || []).includes(appSession.tenantFlat)).length
+        : 0;
+
+      const list = document.getElementById("navList");
+      list.innerHTML = NAV_ITEMS
+        .filter((item) => appSession.role === "admin" || !item.adminOnly)
+        .map((item) => {
+          let badge = "";
+          if (item.id === "washing" && appSession.role === "admin" && pendingBookings > 0) badge = `<span class="nav-badge">${pendingBookings}</span>`;
+          if (item.id === "complaints" && openComplaints > 0) badge = `<span class="nav-badge">${openComplaints}</span>`;
+          if (item.id === "notices" && unreadNotices > 0) badge = `<span class="nav-badge">${unreadNotices}</span>`;
+          return `
+            <li class="nav-item">
+              <button class="nav-btn ${appSession.currentView === item.id ? "active" : ""}" onclick="navigate('${item.id}')">
+                <span>${item.icon}</span>
+                <span>${item.label}</span>
+                ${badge}
+              </button>
+            </li>
+          `;
+        }).join("");
+
+      document.querySelectorAll("#mobileBottomNav button").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.nav === appSession.currentView);
+      });
+
+      const currentNav = NAV_ITEMS.find((n) => n.id === appSession.currentView);
+      document.getElementById("topPageTitle").textContent = currentNav ? currentNav.label : "SUKOON";
+      document.getElementById("topRoleSubtitle").textContent = appSession.role === "admin"
+        ? "Administrator View (Local Device)"
+        : `Tenant View • Flat ${appSession.tenantFlat}`;
+    }
+
+    function renderTopBanners() {
+      document.getElementById("sidebarLocation").textContent = state.settings.address;
+      document.querySelector(".sidebar-brand h1").textContent = state.settings.propertyName || "SUKOON";
+      document.querySelector(".sidebar-brand .tagline").textContent = state.settings.tagline || "A Calm Place to Live";
+
+      const water = state.settings.waterStatus || "Normal";
+      const pill = document.getElementById("topWaterPill");
+      pill.textContent = `💧 Water: ${water}`;
+      pill.style.background = water === "Critical" ? "var(--danger-soft)" : water === "Low" ? "var(--warning-soft)" : "var(--success-soft)";
+      pill.style.color = water === "Critical" ? "var(--danger)" : water === "Low" ? "var(--warning)" : "var(--success)";
+
+      document.getElementById("criticalWaterBanner").style.display = water === "Critical" ? "flex" : "none";
+
+      const customBanner = document.getElementById("customNoticeBanner");
+      if (state.settings.noticeBanner && state.settings.noticeBanner.trim()) {
+        customBanner.style.display = "flex";
+        customBanner.innerHTML = `<div><strong>Property Highlight:</strong> ${esc(state.settings.noticeBanner)}</div>`;
+      } else {
+        customBanner.style.display = "none";
+      }
+
+      document.getElementById("localModeBanner").style.display = appSession.localBannerDismissed ? "none" : "flex";
+    }
+
+    function dismissLocalBanner() {
+      appSession.localBannerDismissed = true;
+      renderTopBanners();
+    }
+
+    function renderAll() {
+      renderTopBanners();
+      renderNav();
+      renderCurrentView();
+    }
+
+    function renderCurrentView() {
+      const v = appSession.currentView;
+      document.querySelectorAll(".view-section").forEach((s) => s.classList.remove("active"));
+      const activeSection = document.getElementById("view-" + v);
+      if (activeSection) activeSection.classList.add("active");
+
+      if (v === "dashboard") renderDashboard();
+      else if (v === "property") renderPropertyView();
+      else if (v === "tenants") renderTenantsView();
+      else if (v === "notices") renderNoticesView();
+      else if (v === "washing") renderWashingView();
+      else if (v === "complaints") renderComplaintsView();
+      else if (v === "messages") renderMessagesView();
+      else if (v === "inspections") renderInspectionsView();
+      else if (v === "electricity") renderElectricityView();
+      else if (v === "settings") renderSettingsView();
+    }
+
+    /* ============================================================
+       5. DASHBOARD VIEW
+       ============================================================ */
+    function renderDashboard() {
+      const el = document.getElementById("view-dashboard");
+      const isAdmin = appSession.role === "admin";
+      const myFlat = appSession.tenantFlat;
+
+      const occupiedCount = state.flats.filter((f) => isFlatOccupied(f.flatNumber)).length;
+      const vacantCount = state.flats.length - occupiedCount;
+      const activeTenants = getActiveTenants();
+      const totalOccupants = activeTenants.reduce((acc, t) => acc + (Number(t.occupants) || 1), 0);
+
+      const relevantComplaints = state.complaints.filter((c) => {
+        const pending = c.status !== "Resolved" && c.status !== "Closed";
+        return isAdmin ? pending : (pending && c.flatNumber === myFlat);
+      });
+
+      const today = todayISO();
+      const upcomingBookings = state.bookings.filter((b) => {
+        const upcoming = b.date >= today && (b.status === "Pending" || b.status === "Approved");
+        return isAdmin ? upcoming : (upcoming && b.flatNumber === myFlat);
+      });
+
+      const recentNotices = state.notices
+        .filter((n) => isAdmin || n.audience === "All" || n.audience === myFlat)
+        .slice(0, 4);
+
+      const recentMessages = state.messages
+        .filter((m) => isAdmin || m.audience === "All" || m.audience === myFlat || m.flatNumber === myFlat)
+        .slice(0, 4);
+
+      const statsHtml = isAdmin ? `
+        <div class="grid grid-4" style="margin-bottom:1.15rem;">
+          <div class="stat-card">
+            <span class="stat-label">Total Flats</span>
+            <span class="stat-value">6</span>
+            <span class="stat-sub">3× 1 BHK • 3× 1 RK</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Occupancy</span>
+            <span class="stat-value">${occupiedCount} / 6</span>
+            <span class="stat-sub">${occupiedCount} Occupied • ${vacantCount} Vacant</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Active Tenants</span>
+            <span class="stat-value">${activeTenants.length}</span>
+            <span class="stat-sub">${totalOccupants} Total Occupants</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Pending Tasks</span>
+            <span class="stat-value">${relevantComplaints.length + upcomingBookings.filter(b=>b.status==="Pending").length}</span>
+            <span class="stat-sub">${relevantComplaints.length} Complaints • ${upcomingBookings.length} Bookings</span>
+          </div>
+        </div>
+      ` : `
+        <div class="grid grid-3" style="margin-bottom:1.15rem;">
+          <div class="stat-card">
+            <span class="stat-label">Your Flat</span>
+            <span class="stat-value">${myFlat}</span>
+            <span class="stat-sub">${esc((state.flats.find(f=>f.flatNumber===myFlat)||{}).config || "")} • ${isFlatOccupied(myFlat) ? "Active Residency" : "No tenant profile yet"}</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Your Open Complaints</span>
+            <span class="stat-value">${relevantComplaints.length}</span>
+            <span class="stat-sub">Private to your flat</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Your Upcoming Wash Bookings</span>
+            <span class="stat-value">${upcomingBookings.length}</span>
+            <span class="stat-sub">Charge: ${formatINR(state.settings.wmCharge)} / wash</span>
+          </div>
+        </div>
+      `;
+
+      const flatsCardsHtml = `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Residential Units Overview (6 Flats)</h2>
+            ${isAdmin ? `<button class="btn btn-sm btn-primary" onclick="navigate('tenants')">Manage Tenants</button>` : `<span class="helper-text">Private tenant details hidden</span>`}
+          </div>
+          <div class="grid grid-3">
+            ${state.flats.map((f) => {
+              const occ = isFlatOccupied(f.flatNumber);
+              const flatTenants = getActiveTenants(f.flatNumber);
+              const canViewDetail = isAdmin || f.flatNumber === myFlat;
+              const names = canViewDetail && flatTenants.length
+                ? flatTenants.map((t) => esc(t.name || "Unnamed Tenant")).join(", ")
+                : (occ ? "Occupied Unit" : "Available / Vacant");
+              return `
+                <div class="flat-card ${occ ? "occupied" : "vacant"}">
+                  <div class="flat-top">
+                    <span class="flat-num">${esc(f.flatNumber)}</span>
+                    <span class="flat-type">${esc(f.config)}</span>
+                  </div>
+                  <div style="margin-bottom:0.45rem;">
+                    <span class="badge ${occ ? "badge-success" : "badge-gold"}">${occ ? "● Occupied" : "○ Vacant"}</span>
+                    ${!isAdmin && f.flatNumber === myFlat ? `<span class="badge badge-info">Your Flat</span>` : ""}
+                  </div>
+                  <div style="font-size:0.86rem;color:var(--text);font-weight:500;">${names}</div>
+                  ${canViewDetail && occ ? `<div class="helper-text" style="margin-top:2px;">Occupants: ${flatTenants.reduce((a,b)=>a+(Number(b.occupants)||1),0)}</div>` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      const quickActionsHtml = `
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Quick Actions</h2></div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+            <button class="btn btn-primary" onclick="navigate('washing')">🧺 Book Washing Machine</button>
+            <button class="btn btn-outline" onclick="navigate('complaints')">🛠️ Raise / View Complaints</button>
+            <button class="btn btn-outline" onclick="navigate('messages')">💬 Send Message / Media</button>
+            <button class="btn btn-outline" onclick="navigate('notices')">📢 View Notices</button>
+            ${isAdmin ? `
+              <button class="btn btn-gold" onclick="navigate('inspections')">📋 Handover &amp; Inspection</button>
+              <button class="btn btn-outline" onclick="navigate('electricity')">⚡ Record Meter Reading</button>
+            ` : `
+              <button class="btn btn-outline" onclick="navigate('electricity')">⚡ My Electricity Readings</button>
+              <button class="btn btn-outline" onclick="navigate('inspections')">📋 My Handover Records</button>
+            `}
+          </div>
+        </div>
+      `;
+
+      const bottomGridHtml = `
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Recent Notices</h2>
+              <button class="btn btn-sm btn-outline" onclick="navigate('notices')">View All</button>
+            </div>
+            ${recentNotices.length ? recentNotices.map((n) => `
+              <div style="padding:0.6rem 0;border-bottom:1px solid var(--ivory-warm);">
+                <div style="display:flex;justify-content:space-between;gap:0.5rem;align-items:center;">
+                  <strong>${esc(n.title)}</strong>
+                  <span class="badge ${n.priority==="Urgent"?"badge-danger":n.priority==="Important"?"badge-warning":"badge-neutral"}">${esc(n.priority)}</span>
+                </div>
+                <div class="helper-text">${formatDateIN(n.date)} • Audience: ${esc(n.audience)}</div>
+                <div style="font-size:0.86rem;margin-top:0.25rem;">${esc(n.description).slice(0,110)}${n.description.length>110?"...":""}</div>
+              </div>
+            `).join("") : `<div class="empty-state">No notices published yet.</div>`}
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">${isAdmin ? "Recent Tenant & Property Updates" : "Recent Messages & Updates"}</h2>
+              <button class="btn btn-sm btn-outline" onclick="navigate('messages')">Open Chat</button>
+            </div>
+            ${recentMessages.length ? recentMessages.map((m) => `
+              <div style="padding:0.6rem 0;border-bottom:1px solid var(--ivory-warm);">
+                <div style="display:flex;justify-content:space-between;gap:0.5rem;">
+                  <strong>${esc(m.senderLabel)}</strong>
+                  <span class="helper-text">${formatDateTimeIN(m.createdAt)}</span>
+                </div>
+                <div style="font-size:0.86rem;margin-top:0.2rem;">${esc(m.text).slice(0,110)}${m.text.length>110?"...":""}</div>
+              </div>
+            `).join("") : `<div class="empty-state">No messages yet.</div>`}
+          </div>
+        </div>
+      `;
+
+      el.innerHTML = statsHtml + quickActionsHtml + flatsCardsHtml + bottomGridHtml;
+    }
+
+    /* ============================================================
+       6. PROPERTY & FACILITIES VIEW
+       ============================================================ */
+    function renderPropertyView() {
+      const el = document.getElementById("view-property");
+      const s = state.settings;
+      const isAdmin = appSession.role === "admin";
+
+      el.innerHTML = `
+        <div class="card" style="background:linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);color:#fff;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;align-items:center;">
+            <div>
+              <div style="font-size:0.8rem;color:#e5cf94;text-transform:uppercase;letter-spacing:0.08em;">Residential Property Portal</div>
+              <h2 class="brand-serif" style="color:#fff;font-size:1.9rem;margin:0.2rem 0;">${esc(s.propertyName)}</h2>
+              <div style="color:#e6efe9;font-size:1rem;">${esc(s.tagline)}</div>
+              <div style="margin-top:0.5rem;font-size:0.88rem;color:#d6efe1;">📍 ${esc(s.address)}</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.12);padding:0.9rem 1.1rem;border-radius:12px;min-width:220px;">
+              <div style="font-size:0.78rem;color:#e5cf94;">Administrator Contact</div>
+              ${s.adminName ? `<div style="font-weight:700;">${esc(s.adminName)}</div>` : ""}
+              <div style="font-size:0.88rem;">✉️ ${esc(s.adminEmail)}</div>
+              ${s.adminPhone ? `<div style="font-size:0.88rem;">📞 ${esc(s.adminPhone)}</div>` : ""}
+              <div style="margin-top:0.45rem;font-size:0.82rem;color:#d6efe1;">6 Units (3× 1 BHK, 3× 1 RK) • ~8–10 Residents</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Live Facility Status</h2>
+            ${isAdmin ? `<button class="btn btn-sm btn-outline" onclick="navigate('settings')">Update Status in Settings</button>` : ""}
+          </div>
+          <div class="grid grid-3">
+            <div class="facility-chip">
+              <span class="facility-icon">💧</span>
+              <div>
+                <strong>Water Supply Status</strong><br/>
+                <span class="badge ${s.waterStatus==="Normal"?"badge-success":s.waterStatus==="Low"?"badge-warning":"badge-danger"}">${esc(s.waterStatus)}</span>
+              </div>
+            </div>
+            <div class="facility-chip">
+              <span class="facility-icon">🧺</span>
+              <div>
+                <strong>Common Washing Machine</strong><br/>
+                <span class="badge ${s.wmEnabled && s.waterStatus!=="Critical" ? "badge-success" : "badge-danger"}">
+                  ${s.wmEnabled && s.waterStatus!=="Critical" ? "Available" : "Temporarily Disabled"}
+                </span>
+                <div class="helper-text">${formatINR(s.wmCharge)} per wash</div>
+              </div>
+            </div>
+            <div class="facility-chip">
+              <span class="facility-icon">⚡</span>
+              <div>
+                <strong>Electricity Sub-Meter Rate</strong><br/>
+                <span class="badge badge-gold">${formatINR(s.electricityRate)} / unit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Property Facilities &amp; Features</h2>
+            ${isAdmin ? `<span class="helper-text">Toggle facility availability below</span>` : ""}
+          </div>
+          <div class="grid grid-3">
+            ${s.facilities.map((fac, idx) => `
+              <div class="facility-chip" style="opacity:${fac.available ? "1" : "0.6"};">
+                <span class="facility-icon">${esc(fac.icon)}</span>
+                <div style="flex:1;">
+                  <div style="font-weight:600;font-size:0.9rem;">${esc(fac.name)}</div>
+                  <div style="margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:0.4rem;">
+                    <span class="badge ${fac.available ? "badge-success" : "badge-neutral"}">${fac.available ? "Available" : "Unavailable"}</span>
+                    ${isAdmin ? `<button class="btn btn-sm btn-outline" onclick="toggleFacility(${idx})">${fac.available ? "Disable" : "Enable"}</button>` : ""}
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleFacility(idx) {
+      state.settings.facilities[idx].available = !state.settings.facilities[idx].available;
+      saveState();
+      renderPropertyView();
+      showToast("Facility availability updated locally.");
+    }
+
+    /* ============================================================
+       7. FLATS & TENANTS VIEW
+       ============================================================ */
+    function renderTenantsView() {
+      const el = document.getElementById("view-tenants");
+      const isAdmin = appSession.role === "admin";
+      const myFlat = appSession.tenantFlat;
+
+      if (!isAdmin) {
+        const flat = state.flats.find((f) => f.flatNumber === myFlat);
+        const myTenants = state.tenants.filter((t) => t.flatNumber === myFlat && t.status === "Active");
+        el.innerHTML = `
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Your Flat Details – ${esc(myFlat)} (${esc(flat.config)})</h2>
+              <span class="badge badge-info">Private View</span>
+            </div>
+            ${myTenants.length ? myTenants.map((t) => `
+              <div class="card" style="background:var(--ivory);margin-bottom:0.75rem;">
+                <div class="grid grid-3">
+                  <div><span class="helper-text">Tenant Name</span><div><strong>${esc(t.name || "—")}</strong></div></div>
+                  <div><span class="helper-text">Mobile</span><div>${esc(t.mobile || "—")}</div></div>
+                  <div><span class="helper-text">Email</span><div>${esc(t.email || "—")}</div></div>
+                  <div><span class="helper-text">Occupants</span><div>${esc(t.occupants || "1")}</div></div>
+                  <div><span class="helper-text">Date of Joining</span><div>${formatDateIN(t.joiningDate)}</div></div>
+                  <div><span class="helper-text">Agreement Period</span><div>${formatDateIN(t.agreementStart)} to ${formatDateIN(t.agreementEnd)}</div></div>
+                  <div><span class="helper-text">Monthly Rent</span><div><strong>${t.rent !== "" ? formatINR(t.rent) : "—"}</strong></div></div>
+                  <div><span class="helper-text">Security Deposit</span><div>${t.deposit !== "" ? formatINR(t.deposit) : "—"}</div></div>
+                  <div><span class="helper-text">Emergency Contact</span><div>${esc(t.emergencyContact || "—")}</div></div>
+                </div>
+              </div>
+            `).join("") : `<div class="empty-state">No active tenant profile has been recorded for ${esc(myFlat)} on this device yet.</div>`}
+          </div>
+        `;
+        return;
+      }
+
+      el.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Flat &amp; Tenant Management</h2>
+            <button class="btn btn-primary" onclick="openTenantFormModal()">+ Add / Assign Tenant</button>
+          </div>
+          <p class="helper-text" style="margin-top:0;">Manage the 6 residential units (S-01 to S-06). All tenant profiles start blank until you add them.</p>
+          <div class="grid grid-3">
+            ${state.flats.map((f) => {
+              const active = state.tenants.filter((t) => t.flatNumber === f.flatNumber && t.status === "Active");
+              return `
+                <div class="flat-card ${active.length ? "occupied" : "vacant"}">
+                  <div class="flat-top">
+                    <span class="flat-num">${esc(f.flatNumber)}</span>
+                    <span class="flat-type">${esc(f.config)}</span>
+                  </div>
+                  <div style="margin-bottom:0.5rem;">
+                    <span class="badge ${active.length ? "badge-success" : "badge-gold"}">${active.length ? `${active.length} Active Tenant(s)` : "Vacant"}</span>
+                  </div>
+                  ${active.map((t) => `
+                    <div style="padding:0.45rem;background:#fff;border:1px solid var(--border);border-radius:8px;margin-bottom:0.45rem;font-size:0.84rem;">
+                      <strong>${esc(t.name)}</strong>
+                      <div class="helper-text">${esc(t.mobile || "No mobile")} • Rent: ${t.rent !== "" ? formatINR(t.rent) : "—"}</div>
+                      <div style="margin-top:4px;display:flex;gap:0.35rem;">
+                        <button class="btn btn-sm btn-outline" onclick="openTenantFormModal('${t.id}')">Edit</button>
+                        <button class="btn btn-sm btn-outline" onclick="toggleTenantStatus('${t.id}')">Mark Vacated</button>
+                      </div>
+                    </div>
+                  `).join("")}
+                  <button class="btn btn-sm btn-outline" style="width:100%;" onclick="openTenantFormModal(null, '${f.flatNumber}')">+ Assign to ${f.flatNumber}</button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">All Tenant Profiles (Active &amp; Vacated)</h2>
+          </div>
+          ${state.tenants.length ? `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Flat</th>
+                    <th>Tenant Name</th>
+                    <th>Contact</th>
+                    <th>Occupants</th>
+                    <th>Agreement</th>
+                    <th>Rent / Deposit</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.tenants.map((t) => `
+                    <tr>
+                      <td><strong>${esc(t.flatNumber)}</strong></td>
+                      <td>
+                        <strong>${esc(t.name)}</strong>
+                        <div class="helper-text">Joined: ${formatDateIN(t.joiningDate)}</div>
+                      </td>
+                      <td>
+                        ${esc(t.mobile || "—")}
+                        <div class="helper-text">${esc(t.email || "")}</div>
+                        ${t.emergencyContact ? `<div class="helper-text">Emg: ${esc(t.emergencyContact)}</div>` : ""}
+                      </td>
+                      <td>${esc(t.occupants || 1)}</td>
+                      <td>${formatDateIN(t.agreementStart)}<br/><span class="helper-text">to ${formatDateIN(t.agreementEnd)}</span></td>
+                      <td>${t.rent !== "" ? formatINR(t.rent) : "—"}<br/><span class="helper-text">Dep: ${t.deposit !== "" ? formatINR(t.deposit) : "—"}</span></td>
+                      <td><span class="badge ${t.status === "Active" ? "badge-success" : "badge-neutral"}">${esc(t.status)}</span></td>
+                      <td>
+                        <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                          <button class="btn btn-sm btn-outline" onclick="openTenantFormModal('${t.id}')">Edit</button>
+                          <button class="btn btn-sm btn-outline" onclick="toggleTenantStatus('${t.id}')">${t.status === "Active" ? "Vacate" : "Reactivate"}</button>
+                          <button class="btn btn-sm btn-danger" onclick="deleteTenant('${t.id}')">Delete</button>
+                        </div>
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          ` : `<div class="empty-state">No tenant records added yet. Click "+ Add / Assign Tenant" to get started.</div>`}
+        </div>
+      `;
+    }
+
+    function openTenantFormModal(tenantId = null, prefillFlat = "S-01") {
+      const t = tenantId ? state.tenants.find((x) => x.id === tenantId) : null;
+      const flatVal = t ? t.flatNumber : prefillFlat;
+      openModal(
+        t ? `Edit Tenant – ${t.name}` : "Add / Assign Tenant Profile",
+        `
+        <form id="tenantForm" onsubmit="saveTenantForm(event, '${tenantId || ""}')">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Tenant Name *</label>
+              <input type="text" id="tfName" required value="${esc(t ? t.name : "")}" placeholder="Full name" />
+            </div>
+            <div class="form-group">
+              <label>Flat Number *</label>
+              <select id="tfFlat" required>
+                ${state.flats.map((f) => `<option value="${f.flatNumber}" ${flatVal===f.flatNumber?"selected":""}>${f.flatNumber} (${f.config})</option>`).join("")}
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Mobile Number</label>
+              <input type="tel" id="tfMobile" value="${esc(t ? t.mobile : "")}" placeholder="10-digit mobile" />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="tfEmail" value="${esc(t ? t.email : "")}" placeholder="Email" />
+            </div>
+            <div class="form-group">
+              <label>Number of Occupants</label>
+              <input type="number" id="tfOccupants" min="1" max="10" value="${esc(t ? t.occupants : 1)}" />
+            </div>
+            <div class="form-group">
+              <label>Date of Joining</label>
+              <input type="date" id="tfJoining" value="${esc(t ? t.joiningDate : todayISO())}" />
+            </div>
+            <div class="form-group">
+              <label>Agreement Start Date</label>
+              <input type="date" id="tfAgStart" value="${esc(t ? t.agreementStart : "")}" />
+            </div>
+            <div class="form-group">
+              <label>Agreement End Date</label>
+              <input type="date" id="tfAgEnd" value="${esc(t ? t.agreementEnd : "")}" />
+            </div>
+            <div class="form-group">
+              <label>Monthly Rent (₹)</label>
+              <input type="number" id="tfRent" min="0" value="${esc(t ? t.rent : "")}" placeholder="e.g. 8500" />
+            </div>
+            <div class="form-group">
+              <label>Security Deposit (₹)</label>
+              <input type="number" id="tfDeposit" min="0" value="${esc(t ? t.deposit : "")}" placeholder="e.g. 15000" />
+            </div>
+            <div class="form-group">
+              <label>Emergency Contact</label>
+              <input type="text" id="tfEmergency" value="${esc(t ? t.emergencyContact : "")}" placeholder="Name &amp; phone number" />
+            </div>
+            <div class="form-group">
+              <label>Profile Status</label>
+              <select id="tfStatus">
+                <option value="Active" ${!t || t.status==="Active"?"selected":""}>Active</option>
+                <option value="Vacated" ${t && t.status==="Vacated"?"selected":""}>Vacated</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:0.8rem;text-align:right;">
+            <button type="submit" class="btn btn-primary">${t ? "Update Tenant" : "Save Tenant"}</button>
+          </div>
+        </form>
+        `,
+        `<button class="btn btn-outline" onclick="closeModal()">Cancel</button>`
+      );
+    }
+
+    function saveTenantForm(e, tenantId) {
+      e.preventDefault();
+      const rentRaw = document.getElementById("tfRent").value;
+      const depRaw = document.getElementById("tfDeposit").value;
+      const record = {
+        id: tenantId || uid("ten"),
+        name: document.getElementById("tfName").value.trim(),
+        flatNumber: document.getElementById("tfFlat").value,
+        mobile: document.getElementById("tfMobile").value.trim(),
+        email: document.getElementById("tfEmail").value.trim(),
+        occupants: Number(document.getElementById("tfOccupants").value) || 1,
+        joiningDate: document.getElementById("tfJoining").value,
+        agreementStart: document.getElementById("tfAgStart").value,
+        agreementEnd: document.getElementById("tfAgEnd").value,
+        rent: rentRaw !== "" ? Number(rentRaw) : "",
+        deposit: depRaw !== "" ? Number(depRaw) : "",
+        emergencyContact: document.getElementById("tfEmergency").value.trim(),
+        status: document.getElementById("tfStatus").value
+      };
+      if (tenantId) {
+        const idx = state.tenants.findIndex((x) => x.id === tenantId);
+        if (idx >= 0) state.tenants[idx] = record;
+      } else {
+        state.tenants.unshift(record);
+      }
+      saveState();
+      closeModal();
+      renderAll();
+      showToast("Tenant profile saved locally.");
+    }
+
+    function toggleTenantStatus(id) {
+      const t = state.tenants.find((x) => x.id === id);
+      if (!t) return;
+      t.status = t.status === "Active" ? "Vacated" : "Active";
+      saveState();
+      renderAll();
+      showToast(`Tenant marked as ${t.status}.`);
+    }
+
+    function deleteTenant(id) {
+      if (!confirm("Delete this tenant profile permanently?")) return;
+      state.tenants = state.tenants.filter((x) => x.id !== id);
+      saveState();
+      renderAll();
+      showToast("Tenant profile deleted.");
+    }
+
+    /* ============================================================
+       8. NOTICES & ANNOUNCEMENTS VIEW
+       ============================================================ */
+    function renderNoticesView() {
+      const el = document.getElementById("view-notices");
+      const isAdmin = appSession.role === "admin";
+      const myFlat = appSession.tenantFlat;
+
+      const visibleNotices = state.notices.filter(
+        (n) => isAdmin || n.audience === "All" || n.audience === myFlat
+      );
+
+      const adminFormHtml = isAdmin ? `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Publish Notice / Announcement (Local Storage)</h2>
+          </div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+            <span class="helper-text" style="align-self:center;">Quick Templates:</span>
+            <button type="button" class="btn btn-sm btn-outline" onclick="prefillNotice('Water Supply Interruption','Water supply will be temporarily interrupted for tank maintenance. Please store water accordingly.','Important')">Water Interruption</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="prefillNotice('Washing Machine Maintenance','The common washing machine is scheduled for servicing today and will resume shortly.','Normal')">Washing Machine</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="prefillNotice('Common Area Cleaning Schedule','Common staircase, RO area, and parking cleaning is scheduled for tomorrow morning.','Normal')">Cleaning Schedule</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="prefillNotice('Electricity Maintenance Notice','Scheduled electricity maintenance work may cause brief power disruption.','Important')">Electricity Maintenance</button>
+          </div>
+          <form onsubmit="publishNotice(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Notice Title *</label>
+                <input type="text" id="nTitle" required placeholder="e.g. Water Supply Update" />
+              </div>
+              <div class="form-group">
+                <label>Publication Date *</label>
+                <input type="date" id="nDate" required value="${todayISO()}" />
+              </div>
+              <div class="form-group">
+                <label>Target Audience</label>
+                <select id="nAudience">
+                  <option value="All">All Tenants</option>
+                  ${state.flats.map((f) => `<option value="${f.flatNumber}">Flat ${f.flatNumber} (${f.config})</option>`).join("")}
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Priority</label>
+                <select id="nPriority">
+                  <option value="Normal">Normal</option>
+                  <option value="Important">Important</option>
+                  <option value="Urgent">Urgent</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label>Notice Description *</label>
+                <textarea id="nDesc" required placeholder="Write clear instructions or details for residents..."></textarea>
+              </div>
+              <div class="form-group full">
+                <label>Optional Attachment (Photo / Video / PDF)</label>
+                <input type="file" id="nFile" accept="image/*,video/*,.pdf" onchange="readFilesToMediaDB(this.files, 'noticeMedia', 'noticeMediaPreview'); this.value='';" />
+                <div id="noticeMediaPreview" class="media-grid"></div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save &amp; Display Notice</button>
+          </form>
+        </div>
+      ` : "";
+
+      const listHtml = `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Notices &amp; Announcements (${visibleNotices.length})</h2>
+          </div>
+          ${visibleNotices.length ? visibleNotices.map((n) => {
+            const isRead = (n.readByFlats || []).includes(myFlat);
+            const pBadge = n.priority === "Urgent" ? "badge-danger" : n.priority === "Important" ? "badge-warning" : "badge-neutral";
+            return `
+              <div class="card" style="background:var(--ivory);margin-bottom:0.8rem;">
+                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;align-items:flex-start;">
+                  <div>
+                    <h3 style="margin:0 0 0.2rem 0;">${esc(n.title)}</h3>
+                    <div class="helper-text">Published: ${formatDateIN(n.date)} • Audience: <strong>${esc(n.audience)}</strong></div>
+                  </div>
+                  <div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
+                    <span class="badge ${pBadge}">${esc(n.priority)}</span>
+                    ${!isAdmin ? `<button class="btn btn-sm ${isRead ? "btn-outline" : "btn-primary"}" onclick="toggleNoticeRead('${n.id}')">${isRead ? "✓ Read" : "Mark as Read"}</button>` : ""}
+                    ${isAdmin ? `<button class="btn btn-sm btn-danger" onclick="deleteNotice('${n.id}')">Delete</button>` : ""}
+                  </div>
+                </div>
+                <p style="margin:0.65rem 0 0.4rem;white-space:pre-line;">${esc(n.description)}</p>
+                <div id="notice-att-${n.id}" class="media-grid"></div>
+              </div>
+            `;
+          }).join("") : `<div class="empty-state">No notices available.</div>`}
+        </div>
+      `;
+
+      el.innerHTML = adminFormHtml + listHtml;
+      if (isAdmin && tempBuffers.noticeMedia.length) {
+        renderMediaPreview(tempBuffers.noticeMedia, "noticeMediaPreview", "noticeMedia");
+      }
+      visibleNotices.forEach((n) => {
+        if (n.mediaIds && n.mediaIds.length) {
+          renderMediaPreview(n.mediaIds, `notice-att-${n.id}`);
+        }
+      });
+    }
+
+    function prefillNotice(title, desc, priority) {
+      document.getElementById("nTitle").value = title;
+      document.getElementById("nDesc").value = desc;
+      document.getElementById("nPriority").value = priority;
+    }
+
+    function publishNotice(e) {
+      e.preventDefault();
+      const notice = {
+        id: uid("not"),
+        title: document.getElementById("nTitle").value.trim(),
+        date: document.getElementById("nDate").value,
+        audience: document.getElementById("nAudience").value,
+        priority: document.getElementById("nPriority").value,
+        description: document.getElementById("nDesc").value.trim(),
+        mediaIds: [...tempBuffers.noticeMedia],
+        readByFlats: [],
+        createdAt: new Date().toISOString()
+      };
+      state.notices.unshift(notice);
+      tempBuffers.noticeMedia = [];
+      saveState();
+      renderAll();
+      showToast("Notice saved locally.");
+    }
+
+    function toggleNoticeRead(id) {
+      const n = state.notices.find((x) => x.id === id);
+      if (!n) return;
+      n.readByFlats = n.readByFlats || [];
+      if (n.readByFlats.includes(appSession.tenantFlat)) {
+        n.readByFlats = n.readByFlats.filter((f) => f !== appSession.tenantFlat);
+      } else {
+        n.readByFlats.push(appSession.tenantFlat);
+      }
+      saveState();
+      renderAll();
+    }
+
+    function deleteNotice(id) {
+      if (!confirm("Delete this notice?")) return;
+      state.notices = state.notices.filter((n) => n.id !== id);
+      saveState();
+      renderAll();
+      showToast("Notice deleted.");
+    }
+
+    /* ============================================================
+       9. WASHING MACHINE BOOKING VIEW
+       ============================================================ */
+    let wmSelectedDate = todayISO();
+    let wmSelectedSlot = "";
+
+    function renderWashingView() {
+      const el = document.getElementById("view-washing");
+      const isAdmin = appSession.role === "admin";
+      const myFlat = appSession.tenantFlat;
+      const s = state.settings;
+      const blocked = !s.wmEnabled || s.waterStatus === "Critical";
+
+      const dayBookings = state.bookings.filter(
+        (b) => b.date === wmSelectedDate && (b.status === "Pending" || b.status === "Approved")
+      );
+
+      const slotsHtml = s.wmSlots.map((slot, idx) => {
+        const existing = dayBookings.find((b) => b.slot === slot);
+        const isSelected = wmSelectedSlot === slot && !existing;
+        let sub = "Available";
+        if (existing) {
+          if (isAdmin || existing.flatNumber === myFlat) {
+            sub = `${existing.flatNumber} (${existing.status})`;
+          } else {
+            sub = `Booked (${existing.status})`;
+          }
+        }
+        return `
+          <div class="slot-card ${existing ? "taken" : isSelected ? "selected" : "available"}"
+               onclick="${existing || blocked ? "" : `selectWmSlot(${idx})`}">
+            <div class="slot-time">${esc(slot)}</div>
+            <div class="slot-sub">${esc(sub)}</div>
+          </div>
+        `;
+      }).join("");
+
+      const flatTenants = getActiveTenants(myFlat);
+      const defaultTenantName = flatTenants.length ? flatTenants[0].name : "";
+      const bookingHistory = state.bookings.filter((b) => isAdmin || b.flatNumber === myFlat);
+
+      el.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Common Washing Machine Booking</h2>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
+              <span class="badge badge-gold">Charge: ${formatINR(s.wmCharge)} / wash</span>
+              <span class="badge ${s.waterStatus==="Normal"?"badge-success":s.waterStatus==="Low"?"badge-warning":"badge-danger"}">Water: ${esc(s.waterStatus)}</span>
+              <span class="badge ${s.wmEnabled && s.waterStatus!=="Critical" ? "badge-success" : "badge-danger"}">${s.wmEnabled ? "Facility Enabled" : "Facility Disabled"}</span>
+            </div>
+          </div>
+
+          ${blocked ? `
+            <div class="alert-banner alert-danger">
+              <div>
+                <strong>New Bookings Disabled:</strong>
+                ${s.waterStatus === "Critical" ? "Water availability is CRITICAL. Washing machine bookings are paused." : `Facility temporarily disabled by Administrator. ${esc(s.wmDisabledReason || "")}`}
+              </div>
+            </div>
+          ` : ""}
+
+          ${isAdmin ? `
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;padding:0.75rem;background:var(--ivory);border-radius:9px;border:1px solid var(--border);">
+              <strong style="align-self:center;font-size:0.85rem;">Quick Admin Controls:</strong>
+              <button class="btn btn-sm ${s.wmEnabled?"btn-danger":"btn-success"}" onclick="toggleWmFacility()">
+                ${s.wmEnabled ? "Disable Washing Machine" : "Enable Washing Machine"}
+              </button>
+              <select style="width:auto;" onchange="quickUpdateWater(this.value)">
+                <option value="Normal" ${s.waterStatus==="Normal"?"selected":""}>Water: Normal</option>
+                <option value="Low" ${s.waterStatus==="Low"?"selected":""}>Water: Low</option>
+                <option value="Critical" ${s.waterStatus==="Critical"?"selected":""}>Water: Critical (Blocks Booking)</option>
+              </select>
+              <button class="btn btn-sm btn-outline" onclick="navigate('settings')">Edit Slots &amp; Charge</button>
+            </div>
+          ` : ""}
+
+          <div class="form-grid" style="margin-bottom:0.85rem;">
+            <div class="form-group">
+              <label>Select Date</label>
+              <input type="date" id="wmDateInput" value="${wmSelectedDate}" min="${isAdmin ? "" : todayISO()}" onchange="wmSelectedDate=this.value; wmSelectedSlot=''; renderWashingView();" />
+            </div>
+            ${isAdmin ? `
+              <div class="form-group">
+                <label>Flat Number</label>
+                <select id="wmFlatInput">
+                  ${state.flats.map((f) => `<option value="${f.flatNumber}">${f.flatNumber} (${f.config})</option>`).join("")}
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Resident Name</label>
+                <input type="text" id="wmNameInput" placeholder="Tenant name" />
+              </div>
+            ` : `
+              <div class="form-group">
+                <label>Your Flat</label>
+                <input type="text" value="${myFlat}" disabled />
+              </div>
+              <div class="form-group">
+                <label>Your Name *</label>
+                <input type="text" id="wmNameInput" value="${esc(defaultTenantName)}" placeholder="Enter your name" required />
+              </div>
+            `}
+          </div>
+
+          <label style="display:block;margin-bottom:0.45rem;">Select Time Slot for ${formatDateIN(wmSelectedDate)} (One booking per slot):</label>
+          <div class="slot-grid" style="margin-bottom:1rem;">${slotsHtml}</div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
+            <span class="helper-text">Confirmation badge appears only after Administrator approves the request.</span>
+            <button class="btn btn-primary" ${blocked ? "disabled" : ""} onclick="submitWmBooking()">
+              Submit Booking Request (${formatINR(s.wmCharge)})
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">${isAdmin ? "All Washing Machine Bookings" : `Booking History – ${myFlat}`}</h2>
+          </div>
+          ${bookingHistory.length ? `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Time Slot</th>
+                    <th>Flat / Resident</th>
+                    <th>Charge</th>
+                    <th>Booking Status</th>
+                    <th>Payment</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${bookingHistory.map((b) => {
+                    const sBadge = b.status === "Approved" || b.status === "Completed" ? "badge-success"
+                      : b.status === "Pending" ? "badge-warning"
+                      : b.status === "Rejected" ? "badge-danger" : "badge-neutral";
+                    const pBadge = b.paymentStatus === "Paid" ? "badge-success" : "badge-warning";
+                    return `
+                      <tr>
+                        <td><strong>${formatDateIN(b.date)}</strong></td>
+                        <td>${esc(b.slot)}</td>
+                        <td><strong>${esc(b.flatNumber)}</strong><div class="helper-text">${esc(b.tenantName || "—")}</div></td>
+                        <td>${formatINR(b.amount)}</td>
+                        <td>
+                          <span class="badge ${sBadge}">${esc(b.status)}</span>
+                          ${b.status === "Approved" ? `<div class="helper-text" style="color:var(--success);font-weight:600;">✓ Confirmed</div>` : ""}
+                        </td>
+                        <td><span class="badge ${pBadge}">${esc(b.paymentStatus)}</span></td>
+                        <td>
+                          <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                            ${isAdmin ? `
+                              ${b.status === "Pending" ? `
+                                <button class="btn btn-sm btn-success" onclick="updateBookingStatus('${b.id}','Approved')">Approve</button>
+                                <button class="btn btn-sm btn-danger" onclick="updateBookingStatus('${b.id}','Rejected')">Reject</button>
+                              ` : ""}
+                              ${b.status === "Approved" ? `<button class="btn btn-sm btn-primary" onclick="updateBookingStatus('${b.id}','Completed')">Mark Completed</button>` : ""}
+                              <button class="btn btn-sm btn-outline" onclick="toggleBookingPayment('${b.id}')">${b.paymentStatus === "Paid" ? "Mark Unpaid" : "Mark Paid"}</button>
+                              <button class="btn btn-sm btn-outline" onclick="deleteBooking('${b.id}')">Delete</button>
+                            ` : `
+                              ${(b.status === "Pending" || b.status === "Approved") ? `<button class="btn btn-sm btn-outline" onclick="updateBookingStatus('${b.id}','Cancelled')">Cancel</button>` : "—"}
+                            `}
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          ` : `<div class="empty-state">No booking records yet.</div>`}
+        </div>
+      `;
+    }
+
+    function selectWmSlot(idx) {
+      const slot = state.settings.wmSlots[idx];
+      if (!slot) return;
+      wmSelectedSlot = slot;
+      renderWashingView();
+    }
+
+    function submitWmBooking() {
+      const s = state.settings;
+      if (!s.wmEnabled || s.waterStatus === "Critical") {
+        showToast("Bookings are currently disabled.", true);
+        return;
+      }
+      if (!wmSelectedSlot) {
+        showToast("Please select an available time slot.", true);
+        return;
+      }
+      const flatNumber = appSession.role === "admin"
+        ? document.getElementById("wmFlatInput").value
+        : appSession.tenantFlat;
+      const tenantName = (document.getElementById("wmNameInput").value || "").trim();
+      if (!tenantName && appSession.role === "tenant") {
+        showToast("Please enter your name.", true);
+        return;
+      }
+
+      const conflict = state.bookings.find(
+        (b) => b.date === wmSelectedDate && b.slot === wmSelectedSlot && (b.status === "Pending" || b.status === "Approved")
+      );
+      if (conflict) {
+        showToast("This slot already has a pending or confirmed booking.", true);
+        renderWashingView();
+        return;
+      }
+
+      state.bookings.unshift({
+        id: uid("wm"),
+        date: wmSelectedDate,
+        slot: wmSelectedSlot,
+        flatNumber,
+        tenantName: tenantName || "Resident",
+        amount: Number(s.wmCharge) || 25,
+        status: appSession.role === "admin" ? "Approved" : "Pending",
+        paymentStatus: "Pending",
+        createdAt: new Date().toISOString()
+      });
+      wmSelectedSlot = "";
+      saveState();
+      renderAll();
+      showToast(appSession.role === "admin" ? "Booking saved & approved locally." : "Booking saved locally with 'Pending' status (Local Mode).");
+    }
+
+    function updateBookingStatus(id, status) {
+      const b = state.bookings.find((x) => x.id === id);
+      if (!b) return;
+      if (status === "Approved") {
+        const conflict = state.bookings.find(
+          (x) => x.id !== id && x.date === b.date && x.slot === b.slot && x.status === "Approved"
+        );
+        if (conflict) {
+          showToast("Another booking is already confirmed for this slot.", true);
+          return;
+        }
+      }
+      b.status = status;
+      saveState();
+      renderAll();
+      showToast(`Booking marked ${status.toLowerCase()}.`);
+    }
+
+    function toggleBookingPayment(id) {
+      const b = state.bookings.find((x) => x.id === id);
+      if (!b) return;
+      b.paymentStatus = b.paymentStatus === "Paid" ? "Pending" : "Paid";
+      saveState();
+      renderWashingView();
+    }
+
+    function deleteBooking(id) {
+      if (!confirm("Delete this booking record?")) return;
+      state.bookings = state.bookings.filter((b) => b.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function toggleWmFacility() {
+      state.settings.wmEnabled = !state.settings.wmEnabled;
+      saveState();
+      renderAll();
+    }
+
+    function quickUpdateWater(val) {
+      state.settings.waterStatus = val;
+      saveState();
+      renderAll();
+      showToast(`Water availability set to ${val}.`);
+    }
+
+    /* ============================================================
+       10. COMPLAINT & MAINTENANCE MANAGEMENT VIEW
+       ============================================================ */
+    function renderComplaintsView() {
+      const el = document.getElementById("view-complaints");
+      const isAdmin = appSession.role === "admin";
+      const myFlat = appSession.tenantFlat;
+      const flatTenants = getActiveTenants(myFlat);
+      const defaultName = flatTenants.length ? flatTenants[0].name : "";
+
+      const list = state.complaints.filter((c) => isAdmin || c.flatNumber === myFlat);
+
+      el.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Raise Maintenance Complaint</h2>
+          </div>
+          <form onsubmit="submitComplaint(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Flat Number *</label>
+                ${isAdmin ? `
+                  <select id="cFlat">
+                    ${state.flats.map((f) => `<option value="${f.flatNumber}">${f.flatNumber} (${f.config})</option>`).join("")}
+                  </select>
+                ` : `<input type="text" id="cFlat" value="${myFlat}" readonly />`}
+              </div>
+              <div class="form-group">
+                <label>Tenant Name *</label>
+                <input type="text" id="cName" required value="${isAdmin ? "" : esc(defaultName)}" placeholder="Your name" />
+              </div>
+              <div class="form-group">
+                <label>Complaint Category *</label>
+                <select id="cCategory" required>
+                  ${COMPLAINT_CATEGORIES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Priority</label>
+                <select id="cPriority">
+                  <option value="Normal">Normal</option>
+                  <option value="High">High</option>
+                  <option value="Urgent">Urgent</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Complaint Title *</label>
+                <input type="text" id="cTitle" required placeholder="Brief summary of issue" />
+              </div>
+              <div class="form-group">
+                <label>Date &amp; Time</label>
+                <input type="datetime-local" id="cDateTime" value="${nowDateTimeLocal()}" />
+              </div>
+              <div class="form-group full">
+                <label>Detailed Description *</label>
+                <textarea id="cDesc" required placeholder="Describe the problem clearly..."></textarea>
+              </div>
+              <div class="form-group full">
+                <label>Attach Photograph / Video (Optional — stored locally)</label>
+                <input type="file" multiple accept="image/*,video/*" onchange="readFilesToMediaDB(this.files, 'complaintMedia', 'complaintMediaPreview'); this.value='';" />
+                <div id="complaintMediaPreview" class="media-grid"></div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Complaint</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">${isAdmin ? `All Complaints (${list.length})` : `My Flat Complaints – ${myFlat} (${list.length})`}</h2>
+          </div>
+          ${list.length ? list.map((c) => {
+            const stBadge = c.status === "Resolved" || c.status === "Closed" ? "badge-success"
+              : c.status === "In Progress" || c.status === "Acknowledged" ? "badge-info" : "badge-warning";
+            const prBadge = c.priority === "Urgent" ? "badge-danger" : c.priority === "High" ? "badge-warning" : "badge-neutral";
+            return `
+              <div class="card" style="background:var(--ivory);margin-bottom:0.85rem;">
+                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;align-items:flex-start;">
+                  <div>
+                    <h3 style="margin:0 0 0.2rem 0;">${esc(c.title)}</h3>
+                    <div class="helper-text">
+                      Flat <strong>${esc(c.flatNumber)}</strong> • ${esc(c.tenantName)} • ${esc(c.category)} • ${formatDateTimeIN(c.dateTime)}
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:0.35rem;flex-wrap:wrap;align-items:center;">
+                    <span class="badge ${prBadge}">${esc(c.priority)}</span>
+                    <span class="badge ${stBadge}">${esc(c.status)}</span>
+                    ${isAdmin ? `<button class="btn btn-sm btn-danger" onclick="deleteComplaint('${c.id}')">Delete</button>` : ""}
+                  </div>
+                </div>
+                <p style="margin:0.65rem 0;white-space:pre-line;">${esc(c.description)}</p>
+                <div id="comp-media-${c.id}" class="media-grid"></div>
+
+                ${isAdmin ? `
+                  <div style="margin-top:0.75rem;padding:0.75rem;background:#fff;border:1px solid var(--border);border-radius:8px;">
+                    <div class="form-grid">
+                      <div class="form-group" style="margin-bottom:0;">
+                        <label>Update Status</label>
+                        <select onchange="updateComplaintStatus('${c.id}', this.value)">
+                          ${["Submitted","Acknowledged","In Progress","Resolved","Closed"].map((st) => `<option value="${st}" ${c.status===st?"selected":""}>${st}</option>`).join("")}
+                        </select>
+                      </div>
+                      <div class="form-group" style="margin-bottom:0;">
+                        <label>Admin Private Notes (Hidden from Tenants)</label>
+                        <div style="display:flex;gap:0.4rem;">
+                          <input type="text" id="privNote-${c.id}" value="${esc(c.privateNotes || "")}" placeholder="Internal notes..." />
+                          <button type="button" class="btn btn-sm btn-outline" onclick="saveComplaintPrivateNote('${c.id}')">Save</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ` : ""}
+
+                <div style="margin-top:0.75rem;border-top:1px solid var(--border);padding-top:0.65rem;">
+                  <strong style="font-size:0.84rem;">Follow-up Comments (${(c.comments || []).length})</strong>
+                  ${(c.comments || []).map((cm) => `
+                    <div style="font-size:0.84rem;padding:0.4rem 0.6rem;background:#fff;border-radius:6px;margin-top:0.35rem;border:1px solid var(--border);">
+                      <strong>${esc(cm.author)}</strong> <span class="helper-text">(${formatDateTimeIN(cm.at)})</span>: ${esc(cm.text)}
+                    </div>
+                  `).join("")}
+                  <div style="display:flex;gap:0.45rem;margin-top:0.5rem;">
+                    <input type="text" id="cComment-${c.id}" placeholder="Add follow-up comment..." />
+                    <button type="button" class="btn btn-sm btn-outline" onclick="addComplaintComment('${c.id}')">Post</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("") : `<div class="empty-state">No complaints recorded.</div>`}
+        </div>
+      `;
+
+      if (tempBuffers.complaintMedia.length) {
+        renderMediaPreview(tempBuffers.complaintMedia, "complaintMediaPreview", "complaintMedia");
+      }
+      list.forEach((c) => {
+        if (c.mediaIds && c.mediaIds.length) {
+          renderMediaPreview(c.mediaIds, `comp-media-${c.id}`);
+        }
+      });
+    }
+
+    function submitComplaint(e) {
+      e.preventDefault();
+      const comp = {
+        id: uid("cmp"),
+        flatNumber: document.getElementById("cFlat").value,
+        tenantName: document.getElementById("cName").value.trim(),
+        category: document.getElementById("cCategory").value,
+        priority: document.getElementById("cPriority").value,
+        title: document.getElementById("cTitle").value.trim(),
+        dateTime: document.getElementById("cDateTime").value || new Date().toISOString(),
+        description: document.getElementById("cDesc").value.trim(),
+        mediaIds: [...tempBuffers.complaintMedia],
+        status: "Submitted",
+        privateNotes: "",
+        comments: []
+      };
+      state.complaints.unshift(comp);
+      tempBuffers.complaintMedia = [];
+      saveState();
+      renderAll();
+      showToast("Complaint saved locally.");
+    }
+
+    function updateComplaintStatus(id, status) {
+      const c = state.complaints.find((x) => x.id === id);
+      if (!c) return;
+      c.status = status;
+      saveState();
+      renderAll();
+      showToast(`Complaint status updated to ${status}.`);
+    }
+
+    function saveComplaintPrivateNote(id) {
+      const c = state.complaints.find((x) => x.id === id);
+      if (!c) return;
+      c.privateNotes = document.getElementById(`privNote-${id}`).value.trim();
+      saveState();
+      showToast("Private internal note saved (not visible in Tenant view).");
+    }
+
+    function addComplaintComment(id) {
+      const input = document.getElementById(`cComment-${id}`);
+      const text = input.value.trim();
+      if (!text) return;
+      const c = state.complaints.find((x) => x.id === id);
+      if (!c) return;
+      c.comments = c.comments || [];
+      c.comments.push({
+        author: appSession.role === "admin" ? "Administrator" : `Tenant (${appSession.tenantFlat})`,
+        text,
+        at: new Date().toISOString()
+      });
+      saveState();
+      renderComplaintsView();
+    }
+
+    function deleteComplaint(id) {
+      if (!confirm("Delete this complaint permanently?")) return;
+      state.complaints = state.complaints.filter((c) => c.id !== id);
+      saveState();
+      renderAll();
+      showToast("Complaint deleted.");
+    }
+
+    /* ============================================================
+       11. MESSAGES & TENANT UPDATES VIEW
+       ============================================================ */
+    function renderMessagesView() {
+      const el = document.getElementById("view-messages");
+      const isAdmin = appSession.role === "admin";
+      const myFlat = appSession.tenantFlat;
+      const activeTenants = getActiveTenants();
+
+      const visibleMessages = state.messages.filter(
+        (m) => isAdmin || m.audience === "All" || m.audience === myFlat || m.flatNumber === myFlat
+      );
+
+      el.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">${isAdmin ? "Post Message / Share Property Media" : `Post Message / Update (${myFlat})`}</h2>
+          </div>
+          <form onsubmit="sendMessage(event)">
+            <div class="form-grid">
+              ${isAdmin ? `
+                <div class="form-group">
+                  <label>Target Audience</label>
+                  <select id="msgAudience">
+                    <option value="All">All Tenants (Property Broadcast)</option>
+                    ${state.flats.map((f) => `<option value="${f.flatNumber}">Flat ${f.flatNumber} (${f.config})</option>`).join("")}
+                    ${activeTenants.map((t) => `<option value="${t.flatNumber}">Tenant: ${esc(t.name)} (${t.flatNumber})</option>`).join("")}
+                  </select>
+                </div>
+              ` : `
+                <div class="form-group">
+                  <label>Recipient</label>
+                  <input type="text" value="Property Administrator (Local Record)" disabled />
+                </div>
+              `}
+              <div class="form-group">
+                <label>Message Type</label>
+                <select id="msgType">
+                  <option value="Update">${isAdmin ? "Property Update / Media" : "General Message / Update"}</option>
+                  <option value="Maintenance">Maintenance Report</option>
+                  ${isAdmin ? `<option value="Announcement">Announcement</option>` : ""}
+                </select>
+              </div>
+              <div class="form-group full">
+                <label>Message *</label>
+                <textarea id="msgText" required placeholder="Type your message or update..."></textarea>
+              </div>
+              <div class="form-group full">
+                <label>Attach Photographs / Videos (Stored locally in browser)</label>
+                <input type="file" multiple accept="image/*,video/*" onchange="readFilesToMediaDB(this.files, 'messageMedia', 'msgMediaPreview'); this.value='';" />
+                <div id="msgMediaPreview" class="media-grid"></div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Message</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">${isAdmin ? "Communication Feed (All Flats)" : `Your Private & Property Feed (${myFlat})`}</h2>
+          </div>
+          ${visibleMessages.length ? visibleMessages.map((m) => `
+            <div class="card" style="background:${m.senderRole==="admin"?"#f5f9f6":"var(--ivory)"};margin-bottom:0.8rem;">
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.4rem;">
+                <div>
+                  <strong>${esc(m.senderLabel)}</strong>
+                  <span class="badge badge-neutral">${esc(m.msgType)}</span>
+                  <span class="helper-text">To: ${esc(m.targetLabel || m.audience)}</span>
+                </div>
+                <div style="display:flex;gap:0.4rem;align-items:center;">
+                  <span class="helper-text">${formatDateTimeIN(m.createdAt)}</span>
+                  ${isAdmin ? `<button class="btn btn-sm btn-outline" onclick="deleteMessage('${m.id}')">Delete</button>` : ""}
+                </div>
+              </div>
+              <p style="margin:0.55rem 0;white-space:pre-line;">${esc(m.text)}</p>
+              <div id="msg-media-${m.id}" class="media-grid"></div>
+            </div>
+          `).join("") : `<div class="empty-state">No messages yet.</div>`}
+        </div>
+      `;
+
+      if (tempBuffers.messageMedia.length) {
+        renderMediaPreview(tempBuffers.messageMedia, "msgMediaPreview", "messageMedia");
+      }
+      visibleMessages.forEach((m) => {
+        if (m.mediaIds && m.mediaIds.length) {
+          renderMediaPreview(m.mediaIds, `msg-media-${m.id}`);
+        }
+      });
+    }
+
+    function sendMessage(e) {
+      e.preventDefault();
+      const isAdmin = appSession.role === "admin";
+      let audience = "Admin";
+      let targetLabel = "Administrator";
+      if (isAdmin) {
+        const sel = document.getElementById("msgAudience");
+        audience = sel.value;
+        targetLabel = sel.options[sel.selectedIndex].text;
+      }
+      const myFlat = appSession.tenantFlat;
+      const flatTenants = getActiveTenants(myFlat);
+      const senderName = flatTenants.length ? flatTenants[0].name : `Resident (${myFlat})`;
+
+      state.messages.unshift({
+        id: uid("msg"),
+        senderRole: appSession.role,
+        senderLabel: isAdmin ? "Administrator" : `${senderName} (${myFlat})`,
+        flatNumber: isAdmin ? null : myFlat,
+        audience: isAdmin ? audience : myFlat,
+        targetLabel,
+        msgType: document.getElementById("msgType").value,
+        text: document.getElementById("msgText").value.trim(),
+        mediaIds: [...tempBuffers.messageMedia],
+        createdAt: new Date().toISOString()
+      });
+      tempBuffers.messageMedia = [];
+      saveState();
+      renderAll();
+      showToast("Message saved locally.");
+    }
+
+    function deleteMessage(id) {
+      if (!confirm("Delete this message?")) return;
+      state.messages = state.messages.filter((m) => m.id !== id);
+      saveState();
+      renderMessagesView();
+    }
+
+    /* ============================================================
+       12. DIGITAL FLAT HANDOVER & INSPECTION VIEW
+       ============================================================ */
+    let activeSigPads = {};
+
+    function initSignatureCanvas(canvasId, existingDataUrl = "") {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      canvas.width = Math.max(canvas.offsetWidth || 320, 280);
+      canvas.height = 115;
+      ctx.lineWidth = 2;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "#1b4332";
+
+      let initialSig = existingDataUrl || "";
+      let dirty = false;
+
+      if (initialSig) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        img.src = initialSig;
+      }
+
+      let drawing = false;
+      const getPos = (ev) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+        const clientY = ev.touches ? ev.touches[0].clientY : ev.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      };
+
+      const start = (ev) => {
+        drawing = true;
+        dirty = true;
+        const p = getPos(ev);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        if (ev.cancelable) ev.preventDefault();
+      };
+      const move = (ev) => {
+        if (!drawing) return;
+        const p = getPos(ev);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        if (ev.cancelable) ev.preventDefault();
+      };
+      const end = () => { drawing = false; };
+
+      canvas.onmousedown = start;
+      canvas.onmousemove = move;
+      canvas.onmouseup = end;
+      canvas.onmouseleave = end;
+      canvas.ontouchstart = start;
+      canvas.ontouchmove = move;
+      canvas.ontouchend = end;
+
+      activeSigPads[canvasId] = {
+        clear: () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          initialSig = "";
+          dirty = true;
+        },
+        getSignatureData: () => {
+          if (!dirty) return initialSig;
+          const blank = document.createElement("canvas");
+          blank.width = canvas.width;
+          blank.height = canvas.height;
+          return canvas.toDataURL() === blank.toDataURL() ? "" : canvas.toDataURL("image/png");
+        }
+      };
+    }
+
+    function renderInspectionsView() {
+      const el = document.getElementById("view-inspections");
+      const isAdmin = appSession.role === "admin";
+      const myFlat = appSession.tenantFlat;
+      const visible = state.inspections.filter((i) => isAdmin || i.flatNumber === myFlat);
+
+      el.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Digital Flat Handover &amp; Inspection Records</h2>
+            ${isAdmin ? `<button class="btn btn-primary" onclick="openInspectionFormModal()">+ New Inspection / Handover</button>` : `<span class="badge badge-info">Flat ${myFlat} Records</span>`}
+          </div>
+          <p class="helper-text" style="margin-top:0;">Complete 15-point room checklist, electricity sub-meter snapshot, keys, security deposit adjustments, signatures, and printable PDF reports.</p>
+          ${visible.length ? `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Flat</th>
+                    <th>Type</th>
+                    <th>Tenant</th>
+                    <th>Sub-Meter</th>
+                    <th>Acknowledgements</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${visible.map((ins) => `
+                    <tr>
+                      <td><strong>${formatDateIN(ins.inspectionDate)}</strong></td>
+                      <td><strong>${esc(ins.flatNumber)}</strong></td>
+                      <td><span class="badge badge-gold">${esc(ins.inspectionType)}</span></td>
+                      <td>${esc(ins.tenantName || "—")}</td>
+                      <td>${ins.meterReading ? `${esc(ins.meterReading)} units` : "—"}</td>
+                      <td>
+                        <div class="helper-text">Admin: ${ins.adminAck && ins.adminAck.checked ? "✓ Signed" : "Pending"}</div>
+                        <div class="helper-text">Tenant: ${ins.tenantAck && ins.tenantAck.checked ? "✓ Acknowledged" : "Pending"}</div>
+                      </td>
+                      <td>
+                        <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                          <button class="btn btn-sm btn-outline" onclick="printInspectionReport('${ins.id}')">🖨️ Print / PDF</button>
+                          ${isAdmin ? `
+                            <button class="btn btn-sm btn-outline" onclick="openInspectionFormModal('${ins.id}')">Edit</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteInspection('${ins.id}')">Delete</button>
+                          ` : `
+                            <button class="btn btn-sm btn-primary" onclick="openTenantAckModal('${ins.id}')">View / Acknowledge</button>
+                          `}
+                        </div>
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          ` : `<div class="empty-state">No inspection or handover records yet.</div>`}
+        </div>
+      `;
+    }
+
+    function openInspectionFormModal(insId = null) {
+      const ins = insId ? state.inspections.find((x) => x.id === insId) : null;
+      tempBuffers.inspMeterPhoto = ins && ins.meterPhotoId ? [ins.meterPhotoId] : [];
+      tempBuffers.inspExtraMedia = ins && ins.extraMediaIds ? [...ins.extraMediaIds] : [];
+      tempBuffers.inspItemPhotos = {};
+      if (ins && ins.checklist) {
+        ins.checklist.forEach((row, idx) => {
+          if (row.photoId) tempBuffers.inspItemPhotos[idx] = row.photoId;
+        });
+      }
+
+      const defaultChecklist = INSPECTION_CHECKLIST_ITEMS.map((item, idx) => {
+        const existing = ins && ins.checklist ? ins.checklist[idx] : null;
+        return existing || { item, condition: "Good condition", working: "Working", remarks: "", photoId: "" };
+      });
+
+      const bodyHtml = `
+        <form id="inspectionForm" onsubmit="saveInspectionForm(event, '${insId || ""}')">
+          <h4 style="margin-bottom:0.5rem;">1. Basic Information</h4>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Flat Number *</label>
+              <select id="insFlat" onchange="autoFillInspTenant(this.value)">
+                ${state.flats.map((f) => `<option value="${f.flatNumber}" ${ins && ins.flatNumber===f.flatNumber?"selected":""}>${f.flatNumber} (${f.config})</option>`).join("")}
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Inspection Type *</label>
+              <select id="insType">
+                ${["Move-in inspection","Periodic inspection","Move-out inspection","Final key handover report"].map((tp) => `<option value="${tp}" ${ins && ins.inspectionType===tp?"selected":""}>${tp}</option>`).join("")}
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Tenant Name</label>
+              <input type="text" id="insTenantName" value="${esc(ins ? ins.tenantName : "")}" placeholder="Tenant name" />
+            </div>
+            <div class="form-group">
+              <label>Inspection Date *</label>
+              <input type="date" id="insDate" required value="${esc(ins ? ins.inspectionDate : todayISO())}" />
+            </div>
+            <div class="form-group">
+              <label>Administrator Name</label>
+              <input type="text" id="insAdminName" value="${esc(ins ? ins.adminName : (state.settings.adminName || "Administrator"))}" />
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <h4>2. Electricity Sub-Meter at Handover</h4>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Sub-Meter Reading (Units)</label>
+              <input type="number" step="0.1" id="insMeterReading" value="${esc(ins ? ins.meterReading : "")}" placeholder="e.g. 1245" />
+            </div>
+            <div class="form-group">
+              <label>Date &amp; Time of Reading</label>
+              <input type="datetime-local" id="insMeterDT" value="${esc(ins ? ins.meterDateTime : nowDateTimeLocal())}" />
+            </div>
+            <div class="form-group full">
+              <label>Meter Photograph</label>
+              <input type="file" accept="image/*" onchange="readFilesToMediaDB(this.files, 'inspMeterPhoto', 'insMeterPreview', true); this.value='';" />
+              <div id="insMeterPreview" class="media-grid"></div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <h4>3. Room &amp; Property Checklist (15 Items)</h4>
+          <div class="table-wrap" style="margin-bottom:0.85rem;">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Item</th>
+                  <th>Condition</th>
+                  <th>Working Status</th>
+                  <th>Remarks &amp; Photo</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${defaultChecklist.map((row, idx) => `
+                  <tr>
+                    <td>${idx + 1}</td>
+                    <td><strong>${esc(row.item)}</strong></td>
+                    <td>
+                      <select id="chkCond-${idx}">
+                        ${["Good condition","Minor issue","Damaged","Not applicable"].map((c) => `<option value="${c}" ${row.condition===c?"selected":""}>${c}</option>`).join("")}
+                      </select>
+                    </td>
+                    <td>
+                      <select id="chkWork-${idx}">
+                        ${["Working","Not working","N/A"].map((w) => `<option value="${w}" ${row.working===w?"selected":""}>${w}</option>`).join("")}
+                      </select>
+                    </td>
+                    <td>
+                      <input type="text" id="chkRem-${idx}" value="${esc(row.remarks)}" placeholder="Remarks" style="margin-bottom:4px;" />
+                      <input type="file" accept="image/*" style="font-size:0.75rem;" onchange="uploadChecklistItemPhoto(this.files, ${idx}); this.value='';" />
+                      <div id="chkPhotoStatus-${idx}" class="helper-text" style="margin-top:3px;">
+                        ${row.photoId ? `✓ Photo attached <button type="button" class="btn btn-sm btn-outline" onclick="openMediaLightbox('${row.photoId}')">View</button> <button type="button" class="btn btn-sm btn-outline" onclick="clearChecklistItemPhoto(${idx})">Remove</button>` : ""}
+                      </div>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="form-group">
+            <label>Additional Inspection Photos &amp; Videos (Multiple allowed)</label>
+            <input type="file" multiple accept="image/*,video/*" onchange="readFilesToMediaDB(this.files, 'inspExtraMedia', 'insExtraPreview'); this.value='';" />
+            <div id="insExtraPreview" class="media-grid"></div>
+          </div>
+
+          <div class="divider"></div>
+          <h4>4. Keys, Items &amp; Deposit Settlement</h4>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Keys Handed Over (Details)</label>
+              <input type="text" id="insKeysDesc" value="${esc(ins ? ins.keysHandedOver : "")}" placeholder="e.g. Main door, wardrobe, gate" />
+            </div>
+            <div class="form-group">
+              <label>Number of Keys</label>
+              <input type="number" min="0" id="insNumKeys" value="${esc(ins ? ins.numKeys : "")}" placeholder="e.g. 3" />
+            </div>
+            <div class="form-group">
+              <label>Items Provided</label>
+              <textarea id="insItemsProvided" style="min-height:60px;" placeholder="List furniture/appliances provided...">${esc(ins ? ins.itemsProvided : "")}</textarea>
+            </div>
+            <div class="form-group">
+              <label>Missing Items</label>
+              <textarea id="insMissing" style="min-height:60px;" placeholder="None or list items...">${esc(ins ? ins.missingItems : "")}</textarea>
+            </div>
+            <div class="form-group">
+              <label>Damage Observed</label>
+              <textarea id="insDamage" style="min-height:60px;">${esc(ins ? ins.damageObserved : "")}</textarea>
+            </div>
+            <div class="form-group">
+              <label>Repair Requirements</label>
+              <textarea id="insRepairs" style="min-height:60px;">${esc(ins ? ins.repairRequirements : "")}</textarea>
+            </div>
+            <div class="form-group">
+              <label>Agreed Deductions (₹)</label>
+              <input type="number" min="0" id="insDeductions" value="${esc(ins ? ins.agreedDeductions : 0)}" />
+            </div>
+            <div class="form-group">
+              <label>Security Deposit Adjustment (₹)</label>
+              <input type="number" id="insDepositAdj" value="${esc(ins ? ins.depositAdjustment : 0)}" />
+            </div>
+            <div class="form-group full">
+              <label>Final Remarks</label>
+              <textarea id="insFinalRemarks" style="min-height:60px;">${esc(ins ? ins.finalRemarks : "")}</textarea>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <h4>5. Acknowledgements &amp; Electronic Signatures</h4>
+          <div class="grid grid-2">
+            <div class="card" style="background:var(--ivory);margin:0;">
+              <strong>Administrator Acknowledgement</strong>
+              <div class="form-group" style="margin-top:0.5rem;">
+                <label><input type="checkbox" id="insAdminChk" ${ins && ins.adminAck && ins.adminAck.checked ? "checked" : ""} style="width:auto;" /> I confirm the above inspection details are accurate.</label>
+              </div>
+              <div class="form-group">
+                <label>Date</label>
+                <input type="date" id="insAdminAckDate" value="${esc(ins && ins.adminAck ? ins.adminAck.date : todayISO())}" />
+              </div>
+              <label>Signature (Draw below)</label>
+              <div class="sig-wrap"><canvas id="sigAdmin" class="sig-canvas"></canvas></div>
+              <button type="button" class="btn btn-sm btn-outline" style="margin-top:4px;" onclick="activeSigPads['sigAdmin'] && activeSigPads['sigAdmin'].clear()">Clear Signature</button>
+            </div>
+
+            <div class="card" style="background:var(--ivory);margin:0;">
+              <strong>Tenant Acknowledgement</strong>
+              <div class="form-group" style="margin-top:0.5rem;">
+                <label><input type="checkbox" id="insTenantChk" ${ins && ins.tenantAck && ins.tenantAck.checked ? "checked" : ""} style="width:auto;" /> Tenant confirms the flat condition &amp; keys.</label>
+              </div>
+              <div class="form-group">
+                <label>Date</label>
+                <input type="date" id="insTenantAckDate" value="${esc(ins && ins.tenantAck ? ins.tenantAck.date : todayISO())}" />
+              </div>
+              <label>Tenant Signature (Draw below)</label>
+              <div class="sig-wrap"><canvas id="sigTenant" class="sig-canvas"></canvas></div>
+              <button type="button" class="btn btn-sm btn-outline" style="margin-top:4px;" onclick="activeSigPads['sigTenant'] && activeSigPads['sigTenant'].clear()">Clear Signature</button>
+            </div>
+          </div>
+
+          <div style="margin-top:1rem;text-align:right;">
+            <button type="submit" class="btn btn-primary">Save Handover Inspection Record</button>
+          </div>
+        </form>
+      `;
+
+      openModal(ins ? `Edit Inspection – ${ins.flatNumber}` : "New Flat Handover & Inspection", bodyHtml, `<button class="btn btn-outline" onclick="closeModal()">Cancel</button>`);
+
+      if (!ins) autoFillInspTenant(document.getElementById("insFlat").value);
+      renderMediaPreview(tempBuffers.inspMeterPhoto, "insMeterPreview", "inspMeterPhoto");
+      renderMediaPreview(tempBuffers.inspExtraMedia, "insExtraPreview", "inspExtraMedia");
+      setTimeout(() => {
+        initSignatureCanvas("sigAdmin", ins && ins.adminAck ? ins.adminAck.signature : "");
+        initSignatureCanvas("sigTenant", ins && ins.tenantAck ? ins.tenantAck.signature : "");
+      }, 60);
+    }
+
+    function autoFillInspTenant(flatNum) {
+      const active = getActiveTenants(flatNum);
+      const inp = document.getElementById("insTenantName");
+      if (inp) inp.value = active.length ? active.map((t) => t.name).join(", ") : "";
+    }
+
+    function uploadChecklistItemPhoto(fileList, idx) {
+      const file = fileList && fileList[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        const id = uid("chk");
+        await MediaDB.save({
+          id,
+          name: file.name,
+          type: file.type || "image/jpeg",
+          size: file.size,
+          dataUrl: ev.target.result,
+          createdAt: new Date().toISOString()
+        });
+        tempBuffers.inspItemPhotos[idx] = id;
+        const st = document.getElementById(`chkPhotoStatus-${idx}`);
+        if (st) {
+          st.innerHTML = `✓ Attached: ${esc(file.name)} <button type="button" class="btn btn-sm btn-outline" onclick="openMediaLightbox('${id}')">View</button> <button type="button" class="btn btn-sm btn-outline" onclick="clearChecklistItemPhoto(${idx})">Remove</button>`;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearChecklistItemPhoto(idx) {
+      delete tempBuffers.inspItemPhotos[idx];
+      const st = document.getElementById(`chkPhotoStatus-${idx}`);
+      if (st) st.innerHTML = "";
+    }
+
+    function saveInspectionForm(e, insId) {
+      e.preventDefault();
+      const checklist = INSPECTION_CHECKLIST_ITEMS.map((item, idx) => ({
+        item,
+        condition: document.getElementById(`chkCond-${idx}`).value,
+        working: document.getElementById(`chkWork-${idx}`).value,
+        remarks: document.getElementById(`chkRem-${idx}`).value.trim(),
+        photoId: tempBuffers.inspItemPhotos[idx] || ""
+      }));
+
+      const rec = {
+        id: insId || uid("ins"),
+        flatNumber: document.getElementById("insFlat").value,
+        inspectionType: document.getElementById("insType").value,
+        tenantName: document.getElementById("insTenantName").value.trim(),
+        inspectionDate: document.getElementById("insDate").value,
+        adminName: document.getElementById("insAdminName").value.trim(),
+        meterReading: document.getElementById("insMeterReading").value,
+        meterDateTime: document.getElementById("insMeterDT").value,
+        meterPhotoId: tempBuffers.inspMeterPhoto[0] || "",
+        checklist,
+        extraMediaIds: [...tempBuffers.inspExtraMedia],
+        keysHandedOver: document.getElementById("insKeysDesc").value.trim(),
+        numKeys: document.getElementById("insNumKeys").value,
+        itemsProvided: document.getElementById("insItemsProvided").value.trim(),
+        missingItems: document.getElementById("insMissing").value.trim(),
+        damageObserved: document.getElementById("insDamage").value.trim(),
+        repairRequirements: document.getElementById("insRepairs").value.trim(),
+        agreedDeductions: Number(document.getElementById("insDeductions").value) || 0,
+        depositAdjustment: Number(document.getElementById("insDepositAdj").value) || 0,
+        finalRemarks: document.getElementById("insFinalRemarks").value.trim(),
+        adminAck: {
+          checked: document.getElementById("insAdminChk").checked,
+          date: document.getElementById("insAdminAckDate").value,
+          signature: activeSigPads["sigAdmin"] ? activeSigPads["sigAdmin"].getSignatureData() : ""
+        },
+        tenantAck: {
+          checked: document.getElementById("insTenantChk").checked,
+          date: document.getElementById("insTenantAckDate").value,
+          signature: activeSigPads["sigTenant"] ? activeSigPads["sigTenant"].getSignatureData() : ""
+        }
+      };
+
+      if (insId) {
+        const idx = state.inspections.findIndex((x) => x.id === insId);
+        if (idx >= 0) state.inspections[idx] = rec;
+      } else {
+        state.inspections.unshift(rec);
+      }
+      saveState();
+      closeModal();
+      renderInspectionsView();
+      showToast("Inspection & handover record saved locally.");
+    }
+
+    function openTenantAckModal(insId) {
+      const ins = state.inspections.find((x) => x.id === insId);
+      if (!ins) return;
+      const allMediaIds = [
+        ...(ins.meterPhotoId ? [ins.meterPhotoId] : []),
+        ...(ins.checklist || []).map((r) => r.photoId).filter(Boolean),
+        ...(ins.extraMediaIds || [])
+      ];
+
+      openModal(
+        `${ins.inspectionType} – ${ins.flatNumber}`,
+        `
+        <p><strong>Date:</strong> ${formatDateIN(ins.inspectionDate)} | <strong>Tenant:</strong> ${esc(ins.tenantName || "—")}</p>
+        <p><strong>Sub-meter Reading:</strong> ${esc(ins.meterReading || "—")} | <strong>Keys:</strong> ${esc(ins.numKeys || "0")} (${esc(ins.keysHandedOver || "—")})</p>
+        <p><strong>Administrator Confirmed:</strong> ${ins.adminAck && ins.adminAck.checked ? `✓ Yes (${formatDateIN(ins.adminAck.date)})` : "Pending"}</p>
+        <div class="table-wrap" style="margin-bottom:0.8rem;">
+          <table>
+            <thead><tr><th>Item</th><th>Condition</th><th>Status</th><th>Remarks</th></tr></thead>
+            <tbody>
+              ${(ins.checklist || []).map((r) => `<tr><td>${esc(r.item)}</td><td>${esc(r.condition)}</td><td>${esc(r.working)}</td><td>${esc(r.remarks || "—")}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+        ${allMediaIds.length ? `<div style="margin-bottom:0.85rem;"><strong>Inspection Media:</strong><div id="tenantInspMediaPreview" class="media-grid"></div></div>` : ""}
+        <div class="card" style="background:var(--ivory);">
+          <strong>Tenant Acknowledgement</strong>
+          <div class="form-group" style="margin-top:0.5rem;">
+            <label><input type="checkbox" id="tAckChk" ${ins.tenantAck && ins.tenantAck.checked ? "checked" : ""} style="width:auto;" /> I acknowledge this flat inspection &amp; handover report.</label>
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="tAckDate" value="${esc(ins.tenantAck && ins.tenantAck.date ? ins.tenantAck.date : todayISO())}" />
+          </div>
+          <label>Signature</label>
+          <div class="sig-wrap"><canvas id="sigTenantOnly" class="sig-canvas"></canvas></div>
+          <button type="button" class="btn btn-sm btn-outline" style="margin-top:4px;" onclick="activeSigPads['sigTenantOnly'] && activeSigPads['sigTenantOnly'].clear()">Clear</button>
+        </div>
+        `,
+        `<button class="btn btn-outline" onclick="closeModal()">Close</button>
+         <button class="btn btn-primary" onclick="saveTenantAck('${ins.id}')">Save Acknowledgement</button>`
+      );
+      if (allMediaIds.length) renderMediaPreview(allMediaIds, "tenantInspMediaPreview");
+      setTimeout(() => initSignatureCanvas("sigTenantOnly", ins.tenantAck ? ins.tenantAck.signature : ""), 60);
+    }
+
+    function saveTenantAck(insId) {
+      const ins = state.inspections.find((x) => x.id === insId);
+      if (!ins) return;
+      ins.tenantAck = {
+        checked: document.getElementById("tAckChk").checked,
+        date: document.getElementById("tAckDate").value,
+        signature: activeSigPads["sigTenantOnly"] ? activeSigPads["sigTenantOnly"].getSignatureData() : ""
+      };
+      saveState();
+      closeModal();
+      renderInspectionsView();
+      showToast("Acknowledgement saved locally.");
+    }
+
+    function deleteInspection(id) {
+      if (!confirm("Delete this inspection record?")) return;
+      state.inspections = state.inspections.filter((x) => x.id !== id);
+      saveState();
+      renderInspectionsView();
+    }
+
+    async function printInspectionReport(insId) {
+      const ins = state.inspections.find((x) => x.id === insId);
+      if (!ins) return;
+
+      const meterPhoto = ins.meterPhotoId ? await MediaDB.get(ins.meterPhotoId) : null;
+      const extraMedia = await Promise.all((ins.extraMediaIds || []).map((id) => MediaDB.get(id)));
+      const itemPhotos = await Promise.all((ins.checklist || []).map((row) => row.photoId ? MediaDB.get(row.photoId) : Promise.resolve(null)));
+
+      const printEl = document.getElementById("printArea");
+      printEl.innerHTML = `
+        <div class="print-header">
+          <div>
+            <h1 style="margin:0;color:#1b4332;">${esc(state.settings.propertyName)} – FLAT HANDOVER &amp; INSPECTION REPORT</h1>
+            <div>${esc(state.settings.tagline)} • ${esc(state.settings.address)}</div>
+          </div>
+          <div style="text-align:right;">
+            <strong>${esc(ins.inspectionType)}</strong><br/>
+            Date: ${formatDateIN(ins.inspectionDate)}
+          </div>
+        </div>
+
+        <table class="print-table">
+          <tr>
+            <th>Flat Number</th><td>${esc(ins.flatNumber)}</td>
+            <th>Tenant Name</th><td>${esc(ins.tenantName || "—")}</td>
+          </tr>
+          <tr>
+            <th>Administrator</th><td>${esc(ins.adminName || "—")}</td>
+            <th>Sub-Meter Reading</th><td>${ins.meterReading ? `${esc(ins.meterReading)} units (${formatDateTimeIN(ins.meterDateTime)})` : "—"}</td>
+          </tr>
+          <tr>
+            <th>Keys Handed Over</th><td>${esc(ins.keysHandedOver || "—")} (Qty: ${esc(ins.numKeys || "0")})</td>
+            <th>Agreed Deductions / Deposit Adj.</th><td>${formatINR(ins.agreedDeductions)} / ${formatINR(ins.depositAdjustment)}</td>
+          </tr>
+        </table>
+
+        <h3>Room &amp; Property Checklist</h3>
+        <table class="print-table">
+          <thead><tr><th>#</th><th>Item</th><th>Condition</th><th>Status</th><th>Remarks</th></tr></thead>
+          <tbody>
+            ${(ins.checklist || []).map((r, i) => `
+              <tr>
+                <td>${i + 1}</td>
+                <td>${esc(r.item)}</td>
+                <td>${esc(r.condition)}</td>
+                <td>${esc(r.working)}</td>
+                <td>${esc(r.remarks || "—")}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+
+        <table class="print-table">
+          <tr><th>Items Provided</th><td>${esc(ins.itemsProvided || "—")}</td></tr>
+          <tr><th>Missing Items</th><td>${esc(ins.missingItems || "None")}</td></tr>
+          <tr><th>Damage Observed</th><td>${esc(ins.damageObserved || "None")}</td></tr>
+          <tr><th>Repair Requirements</th><td>${esc(ins.repairRequirements || "None")}</td></tr>
+          <tr><th>Final Remarks</th><td>${esc(ins.finalRemarks || "—")}</td></tr>
+        </table>
+
+        <table class="print-table">
+          <tr>
+            <th style="width:50%;">Administrator Acknowledgement</th>
+            <th style="width:50%;">Tenant Acknowledgement</th>
+          </tr>
+          <tr>
+            <td>
+              Confirmed: ${ins.adminAck && ins.adminAck.checked ? "Yes" : "No"} | Date: ${formatDateIN(ins.adminAck ? ins.adminAck.date : "")}<br/>
+              ${ins.adminAck && ins.adminAck.signature ? `<img src="${ins.adminAck.signature}" class="print-sig" />` : "<div style='height:45px;'></div>"}
+            </td>
+            <td>
+              Confirmed: ${ins.tenantAck && ins.tenantAck.checked ? "Yes" : "No"} | Date: ${formatDateIN(ins.tenantAck ? ins.tenantAck.date : "")}<br/>
+              ${ins.tenantAck && ins.tenantAck.signature ? `<img src="${ins.tenantAck.signature}" class="print-sig" />` : "<div style='height:45px;'></div>"}
+            </td>
+          </tr>
+        </table>
+
+        ${(meterPhoto || itemPhotos.some(Boolean) || extraMedia.some((m) => m && m.type.startsWith("image/"))) ? `
+          <h3>Inspection Photographs</h3>
+          <div class="print-photos">
+            ${meterPhoto && meterPhoto.type.startsWith("image/") ? `<div class="print-photo-item"><img src="${meterPhoto.dataUrl}" /><div>Meter Reading</div></div>` : ""}
+            ${itemPhotos.map((p, idx) => p && p.type.startsWith("image/") ? `<div class="print-photo-item"><img src="${p.dataUrl}" /><div>${esc(ins.checklist[idx].item)}</div></div>` : "").join("")}
+            ${extraMedia.map((p) => p && p.type.startsWith("image/") ? `<div class="print-photo-item"><img src="${p.dataUrl}" /><div>${esc(p.name)}</div></div>` : "").join("")}
+          </div>
+        ` : ""}
+      `;
+
+      await waitForPrintImages(printEl);
+      window.print();
+    }
+
+    /* ============================================================
+       13. ELECTRICITY SUB-METER RECORDS VIEW
+       ============================================================ */
+    function renderElectricityView() {
+      const el = document.getElementById("view-electricity");
+      const isAdmin = appSession.role === "admin";
+      const myFlat = appSession.tenantFlat;
+
+      const records = state.meterReadings.filter((r) => isAdmin || r.flatNumber === myFlat);
+
+      const adminFormHtml = isAdmin ? `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Record Electricity Sub-Meter Reading</h2>
+            <span class="badge badge-gold">Default Rate: ${formatINR(state.settings.electricityRate)} / unit</span>
+          </div>
+          <form onsubmit="saveMeterReading(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Flat Number *</label>
+                <select id="mFlat" onchange="onMeterFlatChange(this.value)">
+                  ${state.flats.map((f) => `<option value="${f.flatNumber}">${f.flatNumber} (${f.config})</option>`).join("")}
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Tenant Name</label>
+                <input type="text" id="mTenant" placeholder="Tenant name" />
+              </div>
+              <div class="form-group">
+                <label>Reading Date *</label>
+                <input type="date" id="mDate" required value="${todayISO()}" />
+              </div>
+              <div class="form-group">
+                <label>Previous Reading *</label>
+                <input type="number" step="0.1" id="mPrev" required value="0" oninput="calcMeterTotals()" />
+              </div>
+              <div class="form-group">
+                <label>Current Reading *</label>
+                <input type="number" step="0.1" id="mCurr" required placeholder="Enter current reading" oninput="calcMeterTotals()" />
+              </div>
+              <div class="form-group">
+                <label>Rate per Unit (₹) *</label>
+                <input type="number" step="0.1" id="mRate" required value="${state.settings.electricityRate}" oninput="calcMeterTotals()" />
+              </div>
+              <div class="form-group">
+                <label>Units Consumed</label>
+                <input type="text" id="mUnits" readonly value="0" style="background:var(--ivory);font-weight:700;" />
+              </div>
+              <div class="form-group">
+                <label>Total Electricity Amount</label>
+                <input type="text" id="mAmount" readonly value="₹0" style="background:var(--sage-soft);font-weight:800;color:var(--forest);" />
+              </div>
+              <div class="form-group full">
+                <label>Meter Photograph (Optional)</label>
+                <input type="file" accept="image/*" onchange="readFilesToMediaDB(this.files, 'meterPhoto', 'meterPhotoPreview', true); this.value='';" />
+                <div id="meterPhotoPreview" class="media-grid"></div>
+              </div>
+              <div class="form-group full">
+                <label>Remarks</label>
+                <input type="text" id="mRemarks" placeholder="e.g. Monthly reading for December" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Meter Reading</button>
+          </form>
+        </div>
+      ` : "";
+
+      el.innerHTML = adminFormHtml + `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">${isAdmin ? "Sub-Meter Reading History (All Flats)" : `Electricity Meter History – ${myFlat}`}</h2>
+            ${records.length ? `<button class="btn btn-sm btn-outline" onclick="printElectricityStatement()">🖨️ Print Statement</button>` : ""}
+          </div>
+          ${records.length ? `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Flat</th>
+                    <th>Tenant</th>
+                    <th>Prev</th>
+                    <th>Curr</th>
+                    <th>Units</th>
+                    <th>Rate</th>
+                    <th>Total</th>
+                    <th>Photo / Remarks</th>
+                    ${isAdmin ? `<th>Action</th>` : ""}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${records.map((r) => `
+                    <tr>
+                      <td><strong>${formatDateIN(r.readingDate)}</strong></td>
+                      <td><strong>${esc(r.flatNumber)}</strong></td>
+                      <td>${esc(r.tenantName || "—")}</td>
+                      <td>${esc(r.previousReading)}</td>
+                      <td>${esc(r.currentReading)}</td>
+                      <td><strong>${esc(r.unitsConsumed)}</strong></td>
+                      <td>${formatINR(r.ratePerUnit)}</td>
+                      <td><strong>${formatINR(r.totalAmount)}</strong></td>
+                      <td>
+                        ${r.photoId ? `<button class="btn btn-sm btn-outline" onclick="openMediaLightbox('${r.photoId}')">📷 View</button>` : ""}
+                        <div class="helper-text">${esc(r.remarks || "")}</div>
+                      </td>
+                      ${isAdmin ? `<td><button class="btn btn-sm btn-danger" onclick="deleteMeterReading('${r.id}')">Delete</button></td>` : ""}
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          ` : `<div class="empty-state">No electricity meter readings recorded yet.</div>`}
+        </div>
+      `;
+
+      if (isAdmin) {
+        onMeterFlatChange(document.getElementById("mFlat").value);
+        if (tempBuffers.meterPhoto.length) {
+          renderMediaPreview(tempBuffers.meterPhoto, "meterPhotoPreview", "meterPhoto");
+        }
+      }
+    }
+
+    function onMeterFlatChange(flatNum) {
+      const flatReadings = state.meterReadings
+        .filter((r) => r.flatNumber === flatNum)
+        .sort((a, b) => String(b.readingDate || "").localeCompare(String(a.readingDate || "")));
+      const prevRec = flatReadings[0];
+      document.getElementById("mPrev").value = prevRec ? prevRec.currentReading : 0;
+      const active = getActiveTenants(flatNum);
+      document.getElementById("mTenant").value = active.length ? active[0].name : "";
+      calcMeterTotals();
+    }
+
+    function calcMeterTotals() {
+      const currRaw = document.getElementById("mCurr").value;
+      if (currRaw === "") {
+        document.getElementById("mUnits").value = "0";
+        document.getElementById("mAmount").value = formatINR(0);
+        return;
+      }
+      const prev = Number(document.getElementById("mPrev").value) || 0;
+      const curr = Number(currRaw) || 0;
+      const rate = Number(document.getElementById("mRate").value) || 0;
+      const units = Math.max(0, Number((curr - prev).toFixed(2)));
+      const amount = Number((units * rate).toFixed(2));
+      document.getElementById("mUnits").value = curr < prev ? "Invalid (Curr < Prev)" : units;
+      document.getElementById("mAmount").value = curr < prev ? "₹0" : formatINR(amount);
+    }
+
+    function saveMeterReading(e) {
+      e.preventDefault();
+      const prev = Number(document.getElementById("mPrev").value) || 0;
+      const curr = Number(document.getElementById("mCurr").value);
+      const rate = Number(document.getElementById("mRate").value) || 0;
+      if (curr < prev) {
+        showToast("Current reading cannot be less than previous reading.", true);
+        return;
+      }
+      const units = Number((curr - prev).toFixed(2));
+      const total = Number((units * rate).toFixed(2));
+
+      state.meterReadings.unshift({
+        id: uid("mtr"),
+        flatNumber: document.getElementById("mFlat").value,
+        tenantName: document.getElementById("mTenant").value.trim(),
+        readingDate: document.getElementById("mDate").value,
+        previousReading: prev,
+        currentReading: curr,
+        unitsConsumed: units,
+        ratePerUnit: rate,
+        totalAmount: total,
+        photoId: tempBuffers.meterPhoto[0] || "",
+        remarks: document.getElementById("mRemarks").value.trim()
+      });
+      tempBuffers.meterPhoto = [];
+      saveState();
+      renderElectricityView();
+      showToast("Electricity meter reading saved locally.");
+    }
+
+    function deleteMeterReading(id) {
+      if (!confirm("Delete this meter reading?")) return;
+      state.meterReadings = state.meterReadings.filter((r) => r.id !== id);
+      saveState();
+      renderElectricityView();
+    }
+
+    async function printElectricityStatement() {
+      const isAdmin = appSession.role === "admin";
+      const records = state.meterReadings.filter((r) => isAdmin || r.flatNumber === appSession.tenantFlat);
+      const printEl = document.getElementById("printArea");
+      printEl.innerHTML = `
+        <div class="print-header">
+          <div>
+            <h1 style="margin:0;color:#1b4332;">${esc(state.settings.propertyName)} – ELECTRICITY SUB-METER STATEMENT</h1>
+            <div>${esc(state.settings.address)}</div>
+          </div>
+          <div>Generated: ${formatDateIN(todayISO())}</div>
+        </div>
+        <table class="print-table">
+          <thead>
+            <tr><th>Date</th><th>Flat</th><th>Tenant</th><th>Prev</th><th>Curr</th><th>Units</th><th>Rate</th><th>Total (₹)</th><th>Remarks</th></tr>
+          </thead>
+          <tbody>
+            ${records.map((r) => `
+              <tr>
+                <td>${formatDateIN(r.readingDate)}</td>
+                <td>${esc(r.flatNumber)}</td>
+                <td>${esc(r.tenantName || "—")}</td>
+                <td>${esc(r.previousReading)}</td>
+                <td>${esc(r.currentReading)}</td>
+                <td>${esc(r.unitsConsumed)}</td>
+                <td>${formatINR(r.ratePerUnit)}</td>
+                <td><strong>${formatINR(r.totalAmount)}</strong></td>
+                <td>${esc(r.remarks || "—")}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+      await waitForPrintImages(printEl);
+      window.print();
+    }
+
+    /* ============================================================
+       14. PROPERTY SETTINGS & DATA EXPORT / IMPORT
+       ============================================================ */
+    function renderSettingsView() {
+      const el = document.getElementById("view-settings");
+      const s = state.settings;
+
+      el.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Property &amp; Portal Settings</h2>
+          </div>
+          <form onsubmit="saveSettingsForm(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Property Name</label>
+                <input type="text" id="setPropName" value="${esc(s.propertyName)}" required />
+              </div>
+              <div class="form-group">
+                <label>Tagline</label>
+                <input type="text" id="setTagline" value="${esc(s.tagline)}" />
+              </div>
+              <div class="form-group full">
+                <label>Property Address</label>
+                <input type="text" id="setAddress" value="${esc(s.address)}" />
+              </div>
+              <div class="form-group">
+                <label>Administrator Name</label>
+                <input type="text" id="setAdminName" value="${esc(s.adminName)}" placeholder="Owner / Manager name" />
+              </div>
+              <div class="form-group">
+                <label>Administrator Email</label>
+                <input type="email" id="setAdminEmail" value="${esc(s.adminEmail)}" />
+              </div>
+              <div class="form-group">
+                <label>Administrator Phone</label>
+                <input type="tel" id="setAdminPhone" value="${esc(s.adminPhone)}" placeholder="Optional contact number" />
+              </div>
+              <div class="form-group">
+                <label>Washing Machine Charge (₹)</label>
+                <input type="number" min="0" id="setWmCharge" value="${esc(s.wmCharge)}" />
+              </div>
+              <div class="form-group">
+                <label>Washing Machine Status</label>
+                <select id="setWmEnabled">
+                  <option value="true" ${s.wmEnabled?"selected":""}>Available</option>
+                  <option value="false" ${!s.wmEnabled?"selected":""}>Temporarily Disabled</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Disabled Reason (if disabled)</label>
+                <input type="text" id="setWmReason" value="${esc(s.wmDisabledReason)}" placeholder="e.g. Under repair" />
+              </div>
+              <div class="form-group">
+                <label>Water Availability Status</label>
+                <select id="setWater">
+                  <option value="Normal" ${s.waterStatus==="Normal"?"selected":""}>Normal</option>
+                  <option value="Low" ${s.waterStatus==="Low"?"selected":""}>Low</option>
+                  <option value="Critical" ${s.waterStatus==="Critical"?"selected":""}>Critical (Disables Washing Machine)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Electricity Rate per Unit (₹)</label>
+                <input type="number" step="0.1" min="0" id="setElecRate" value="${esc(s.electricityRate)}" />
+              </div>
+              <div class="form-group full">
+                <label>Washing Machine Time Slots (One per line)</label>
+                <textarea id="setWmSlots">${esc(s.wmSlots.join("\n"))}</textarea>
+              </div>
+              <div class="form-group full">
+                <label>Top Property Highlight Banner (Leave blank to hide)</label>
+                <input type="text" id="setNoticeBanner" value="${esc(s.noticeBanner)}" placeholder="e.g. Tiffin service details available with caretaker" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Optional Local Administrator PIN Lock</h2>
+          </div>
+          <p class="helper-text" style="margin-top:0;">
+            ${s.adminPinHash ? "A local Administrator PIN is currently SET on this browser." : "No PIN is currently set."}
+            Note: This only locks switching to Administrator view on this local browser. It is not a server-side login.
+          </p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+            <input type="password" id="newLocalPin" placeholder="Enter new 4–6 digit PIN" style="max-width:220px;" />
+            <button class="btn btn-outline" onclick="setLocalAdminPin()">Save Local PIN</button>
+            ${s.adminPinHash ? `<button class="btn btn-outline" onclick="lockAdminView()">Lock Admin View Now</button><button class="btn btn-danger" onclick="clearLocalAdminPin()">Remove PIN</button>` : ""}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Backup, Export &amp; Import (Local Storage)</h2>
+          </div>
+          <div class="alert-banner alert-local">
+            <div>
+              <strong>Browser Storage Warning:</strong> Clearing browser cache/site data will erase locally stored records and media. Export a JSON backup regularly to keep your data safe or move it to another device.
+            </div>
+          </div>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem;">
+            <button class="btn btn-primary" onclick="exportBackupJson()">⬇️ Export Full Backup (.json)</button>
+            <label class="btn btn-outline" style="margin:0;cursor:pointer;">
+              ⬆️ Import Backup (.json)
+              <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackupJson(this.files[0]); this.value='';" />
+            </label>
+            <button class="btn btn-danger" onclick="resetAllPortalData()">🗑️ Reset All Data</button>
+          </div>
+          <div class="divider"></div>
+          <h4 style="margin-bottom:0.35rem;">Offline Capabilities vs. Features Requiring a Shared Online Backend</h4>
+          <ul class="helper-text" style="margin:0;padding-left:1.2rem;">
+            <li><strong>Works Offline on This Device:</strong> All 6 flat profiles, tenant CRUD, washing machine slot conflict checks, ₹25 charge &amp; ₹/DD-MM-YYYY formatting, complaints, notices, photo/video previews, 15-point handover inspections, signatures, electricity calculations, print/PDF reports, and JSON export/import.</li>
+            <li><strong>Requires an Online Backend (Not Active in Standalone HTML):</strong> Automatic real-time syncing between tenant phones and the administrator's device, remote user login/authentication, cloud photo/video storage across devices, and automated email/SMS/push notifications.</li>
+          </ul>
+        </div>
+      `;
+    }
+
+    function saveSettingsForm(e) {
+      e.preventDefault();
+      const s = state.settings;
+      s.propertyName = document.getElementById("setPropName").value.trim() || "SUKOON";
+      s.tagline = document.getElementById("setTagline").value.trim();
+      s.address = document.getElementById("setAddress").value.trim();
+      s.adminName = document.getElementById("setAdminName").value.trim();
+      s.adminEmail = document.getElementById("setAdminEmail").value.trim();
+      s.adminPhone = document.getElementById("setAdminPhone").value.trim();
+      const chargeVal = document.getElementById("setWmCharge").value;
+      s.wmCharge = chargeVal !== "" ? Number(chargeVal) : 25;
+      s.wmEnabled = document.getElementById("setWmEnabled").value === "true";
+      s.wmDisabledReason = document.getElementById("setWmReason").value.trim();
+      s.waterStatus = document.getElementById("setWater").value;
+      const rateVal = document.getElementById("setElecRate").value;
+      s.electricityRate = rateVal !== "" ? Number(rateVal) : 10;
+      s.noticeBanner = document.getElementById("setNoticeBanner").value.trim();
+      const slots = document.getElementById("setWmSlots").value.split("\n").map((x) => x.trim()).filter(Boolean);
+      if (slots.length) s.wmSlots = slots;
+
+      saveState();
+      renderAll();
+      showToast("Property settings saved locally.");
+    }
+
+    function setLocalAdminPin() {
+      const pin = document.getElementById("newLocalPin").value.trim();
+      if (pin.length < 4) {
+        showToast("Please enter at least 4 characters for the PIN.", true);
+        return;
+      }
+      state.settings.adminPinHash = simplePinHash(pin);
+      appSession.adminUnlocked = true;
+      saveState();
+      renderSettingsView();
+      showToast("Local Administrator PIN saved.");
+    }
+
+    function clearLocalAdminPin() {
+      state.settings.adminPinHash = "";
+      saveState();
+      renderSettingsView();
+      showToast("Local PIN removed.");
+    }
+
+    async function exportBackupJson() {
+      const mediaItems = await MediaDB.getAll();
+      const bundle = {
+        exportedAt: new Date().toISOString(),
+        portal: "SUKOON_RESIDENT_PORTAL",
+        version: 1,
+        state,
+        media: mediaItems
+      };
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `SUKOON_Backup_${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup JSON exported.");
+    }
+
+    function importBackupJson(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || !parsed.state || parsed.portal !== "SUKOON_RESIDENT_PORTAL") {
+            showToast("Invalid SUKOON backup file.", true);
+            return;
+          }
+          if (!confirm("Importing this backup will replace existing records on this browser. Continue?")) return;
+          const def = getDefaultState();
+          state = {
+            ...def,
+            ...parsed.state,
+            settings: { ...def.settings, ...(parsed.state.settings || {}) }
+          };
+          saveState();
+          await MediaDB.clearAll();
+          if (Array.isArray(parsed.media)) {
+            for (const m of parsed.media) {
+              await MediaDB.save(m);
+            }
+          }
+          renderAll();
+          showToast("Backup imported successfully.");
+        } catch (err) {
+          showToast("Failed to parse backup file.", true);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function resetAllPortalData() {
+      if (!confirm("Are you sure you want to erase all local data and reset SUKOON portal to blank defaults?")) return;
+      state = getDefaultState();
+      saveState();
+      await MediaDB.clearAll();
+      renderAll();
+      showToast("All local data reset.");
+    }
+
+    /* ============================================================
+       15. MODALS & BOOTSTRAP
+       ============================================================ */
+    function openModal(title, bodyHtml, footHtml = `<button class="btn btn-outline" onclick="closeModal()">Close</button>`) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = bodyHtml;
+      document.getElementById("modalFoot").innerHTML = footHtml;
+      document.getElementById("modalContainer").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalContainer").classList.remove("open");
+    }
+
+    function openLocalModeModal() {
+      openModal(
+        "About Local Device Mode & Backend Requirements",
+        `
+        <p><strong>Current Storage Mode:</strong> Offline / Local Browser Storage (<code>localStorage</code> + <code>IndexedDB</code>). All locally supported features work with <strong>no internet connection</strong>.</p>
+        <ul style="padding-left:1.2rem;">
+          <li><strong>No automatic device sync:</strong> Entries made on one phone or computer stay on that browser only. Tenant entries do not automatically appear on the landlord's device.</li>
+          <li><strong>Features requiring a shared online backend:</strong> Multi-device real-time data sync, remote email/password login, centralized private cloud media uploads, and automated email/SMS/push notifications.</li>
+          <li><strong>How to share or back up locally:</strong> Use <em>Settings &amp; Backup &rarr; Export Full Backup (.json)</em> to save or transfer data, and use <em>Print / PDF</em> for flat handover reports and electricity statements.</li>
+          <li><strong>Browser warning:</strong> Clearing browser storage/site data will erase locally stored records unless backed up.</li>
+        </ul>
+        `
+      );
+    }
+
+    function openWaterInfoModal() {
+      const s = state.settings;
+      openModal(
+        "Water & Washing Machine Status",
+        `
+        <p><strong>Water Availability:</strong> <span class="badge ${s.waterStatus==="Normal"?"badge-success":s.waterStatus==="Low"?"badge-warning":"badge-danger"}">${esc(s.waterStatus)}</span></p>
+        <p><strong>Common Washing Machine:</strong> ${s.wmEnabled && s.waterStatus !== "Critical" ? "Available for booking" : "Temporarily Disabled"}</p>
+        <p><strong>Charge:</strong> ${formatINR(s.wmCharge)} per wash</p>
+        ${s.waterStatus === "Critical" ? `<div class="alert-banner alert-danger">New washing machine bookings are disabled while water supply is Critical.</div>` : ""}
+        `
+      );
+    }
+
+    (async function init() {
+      loadState();
+      await MediaDB.init();
+      if (state.settings.adminPinHash) {
+        appSession.role = "tenant";
+        appSession.adminUnlocked = false;
+        document.getElementById("roleSelect").value = "tenant";
+        document.getElementById("tenantFlatPickerWrap").style.display = "block";
+      }
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
